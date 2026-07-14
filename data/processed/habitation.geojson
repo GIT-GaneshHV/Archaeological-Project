@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "habitation",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null, "Name": "Baheri", "description": null, "timestamp": null, "begin": null, "end": null, "altitudeMode": null, "tessellate": -1, "extrude": 0, "visibility": -1, "drawOrder": null, "icon": null, "sr": 1, "site": "Baheri", "lat": 25.0201, "long": 82.9056, "nature": "HBT" }, "geometry": { "type": "Point", "coordinates": [ 82.9056, 25.02013, 0.0 ] } },
+{ "type": "Feature", "properties": { "id": null, "Name": "Ban-Imilia", "description": null, "timestamp": null, "begin": null, "end": null, "altitudeMode": null, "tessellate": -1, "extrude": 0, "visibility": -1, "drawOrder": null, "icon": null, "sr": 2, "site": "Ban-Imilia", "lat": 25.0081, "long": 82.9248, "nature": "HBT" }, "geometry": { "type": "Point", "coordinates": [ 82.9248, 25.00809, 0.0 ] } },
+{ "type": "Feature", "properties": { "id": null, "Name": "Bahera", "description": null, "timestamp": null, "begin": null, "end": null, "altitudeMode": null, "tessellate": -1, "extrude": 0, "visibility": -1, "drawOrder": null, "icon": null, "sr": 3, "site": "Bahera", "lat": 25.0109, "long": 82.8944, "nature": "HBT" }, "geometry": { "type": "Point", "coordinates": [ 82.89442, 25.01092, 0.0 ] } }
+]
+}

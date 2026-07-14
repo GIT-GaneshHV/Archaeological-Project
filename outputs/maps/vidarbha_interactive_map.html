@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_59c193bb8a94baca023beca762aed124 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+            background:white;padding:12px 16px;border-radius:8px;
+            border:1px solid #ccc;font-size:13px;line-height:1.9;">
+  <b>Vidarbha Sites</b><br>
+  <span style="color:red">●</span> Stone Circle<br>
+  <span style="color:blue">●</span> Cairn<br>
+  <span style="color:orange">●</span> Menhir<br>
+  <span style="color:purple">●</span> Other Megalith<br>
+  <hr style="margin:5px 0">
+  ★ Coin Find &nbsp; ✦ Religious &nbsp; ■ Settlement
+</div>
+    
+            <div class="folium-map" id="map_59c193bb8a94baca023beca762aed124" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_59c193bb8a94baca023beca762aed124 = L.map(
+                "map_59c193bb8a94baca023beca762aed124",
+                {
+                    center: [20.727815200000002, 78.44745373333332],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0295c45b4dae155a0c895a125b73a9c0 = L.tileLayer(
+                "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 17,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Map data: \u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors, \u003ca href=\"http://viewfinderpanoramas.org\"\u003eSRTM\u003c/a\u003e | Map style: \u0026copy; \u003ca href=\"https://opentopomap.org\"\u003eOpenTopoMap\u003c/a\u003e (\u003ca href=\"https://creativecommons.org/licenses/by-sa/3.0/\"\u003eCC-BY-SA\u003c/a\u003e)",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0295c45b4dae155a0c895a125b73a9c0.addTo(map_59c193bb8a94baca023beca762aed124);
+        
+    
+            var tile_layer_fccdbedf2ebd9652720ac2dafcb212f7 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fccdbedf2ebd9652720ac2dafcb212f7.addTo(map_59c193bb8a94baca023beca762aed124);
+        
+    
+            var tile_layer_24aef7822fc2476cf8606289cfb38eb7 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_24aef7822fc2476cf8606289cfb38eb7.addTo(map_59c193bb8a94baca023beca762aed124);
+        
+    
+            var feature_group_f9a9b19cc3566d16bf76b3c09d7b3e59 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_f9a9b19cc3566d16bf76b3c09d7b3e59.addTo(map_59c193bb8a94baca023beca762aed124);
+        
+    
+            var feature_group_417d0f1a496ae7f5fff309863f503f33 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_5ad396ea58750d640026b8848e722fa9 = L.marker(
+                [20.999636, 79.449992],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_0a1d55f4569f9d6d0da9494a8d7d629e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_23a7257786b3e29af142f95b364e5194 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_d002b5e569807080422a4d8640448e2e = $(`<div id="html_d002b5e569807080422a4d8640448e2e" style="width: 100.0%; height: 100.0%;"><b>Adam</b><br>FindType: Coin Hoard<br>Metal: Gold<br>Issuer: Augustus and Tiberius </div>`)[0];
+                popup_23a7257786b3e29af142f95b364e5194.setContent(html_d002b5e569807080422a4d8640448e2e);
+            
+        
+
+        marker_5ad396ea58750d640026b8848e722fa9.bindPopup(popup_23a7257786b3e29af142f95b364e5194)
+        ;
+
+        
+    
+    
+            marker_5ad396ea58750d640026b8848e722fa9.bindTooltip(
+                `<div>
+                     Adam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5ad396ea58750d640026b8848e722fa9.setIcon(icon_0a1d55f4569f9d6d0da9494a8d7d629e);
+            
+    
+            var marker_5bafaa67946ed9a39a38bbdb8fccbcae = L.marker(
+                [20.999636, 79.449992],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_3daef8f3ec54c537341d84cf177378cd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_73a72716fe9a0f494235495d665b5967 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ab73d46855f89bd726b01eef6c7076e4 = $(`<div id="html_ab73d46855f89bd726b01eef6c7076e4" style="width: 100.0%; height: 100.0%;"><b>Adam</b><br>FindType: Coin Parcel<br>Metal: Copper<br>Issuer: Ptolemy IV</div>`)[0];
+                popup_73a72716fe9a0f494235495d665b5967.setContent(html_ab73d46855f89bd726b01eef6c7076e4);
+            
+        
+
+        marker_5bafaa67946ed9a39a38bbdb8fccbcae.bindPopup(popup_73a72716fe9a0f494235495d665b5967)
+        ;
+
+        
+    
+    
+            marker_5bafaa67946ed9a39a38bbdb8fccbcae.bindTooltip(
+                `<div>
+                     Adam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5bafaa67946ed9a39a38bbdb8fccbcae.setIcon(icon_3daef8f3ec54c537341d84cf177378cd);
+            
+    
+            var marker_654139b3e23497e196f5a2e867d60c95 = L.marker(
+                [20.999636, 79.449992],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_4f921e4f6b09381f76284730a8937126 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e9f9cb70fedf7bc419462bcbf4b2f2bf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c1d46cf0bc73132d159ce4326e00a7a1 = $(`<div id="html_c1d46cf0bc73132d159ce4326e00a7a1" style="width: 100.0%; height: 100.0%;"><b>Adam</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: Emperor Augustus (Coin no. 1, 2, 3) and Emperor Tiberius Coin no. 4)</div>`)[0];
+                popup_e9f9cb70fedf7bc419462bcbf4b2f2bf.setContent(html_c1d46cf0bc73132d159ce4326e00a7a1);
+            
+        
+
+        marker_654139b3e23497e196f5a2e867d60c95.bindPopup(popup_e9f9cb70fedf7bc419462bcbf4b2f2bf)
+        ;
+
+        
+    
+    
+            marker_654139b3e23497e196f5a2e867d60c95.bindTooltip(
+                `<div>
+                     Adam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_654139b3e23497e196f5a2e867d60c95.setIcon(icon_4f921e4f6b09381f76284730a8937126);
+            
+    
+            var marker_b81e0418db8a894b476e7b4f2c360812 = L.marker(
+                [21.005575, 79.584553],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_53cac7edefa3116afb28a20035381fc5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de7751193b20e1222061ec9a28d0a9f2 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a87c84fd87f32df714c072266e32ed46 = $(`<div id="html_a87c84fd87f32df714c072266e32ed46" style="width: 100.0%; height: 100.0%;"><b>Adegaon</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_de7751193b20e1222061ec9a28d0a9f2.setContent(html_a87c84fd87f32df714c072266e32ed46);
+            
+        
+
+        marker_b81e0418db8a894b476e7b4f2c360812.bindPopup(popup_de7751193b20e1222061ec9a28d0a9f2)
+        ;
+
+        
+    
+    
+            marker_b81e0418db8a894b476e7b4f2c360812.bindTooltip(
+                `<div>
+                     Adegaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b81e0418db8a894b476e7b4f2c360812.setIcon(icon_53cac7edefa3116afb28a20035381fc5);
+            
+    
+            var marker_e8f8749923ca4d61bb2f50bc0cdd9356 = L.marker(
+                [20.708192, 77.008701],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_117e1b0486ab61a520077390f67c2df7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa69aa21c2a5c1dd89ffb7b670348c79 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ff9740b022c79362a5449ab13dc74e9c = $(`<div id="html_ff9740b022c79362a5449ab13dc74e9c" style="width: 100.0%; height: 100.0%;"><b>Akola</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_fa69aa21c2a5c1dd89ffb7b670348c79.setContent(html_ff9740b022c79362a5449ab13dc74e9c);
+            
+        
+
+        marker_e8f8749923ca4d61bb2f50bc0cdd9356.bindPopup(popup_fa69aa21c2a5c1dd89ffb7b670348c79)
+        ;
+
+        
+    
+    
+            marker_e8f8749923ca4d61bb2f50bc0cdd9356.bindTooltip(
+                `<div>
+                     Akola
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e8f8749923ca4d61bb2f50bc0cdd9356.setIcon(icon_117e1b0486ab61a520077390f67c2df7);
+            
+    
+            var marker_b4a040f035e72e178b883aa7e8783213 = L.marker(
+                [21.100006, 77.059803],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_bdc8d3cef1ac2ab977893c41c743df6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e41c5c5eea7cd279007c371b6a0a27f = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_4df0a5016328ef7f452abf86616a25e7 = $(`<div id="html_4df0a5016328ef7f452abf86616a25e7" style="width: 100.0%; height: 100.0%;"><b>Akot</b><br>FindType: Coin Parcel<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_2e41c5c5eea7cd279007c371b6a0a27f.setContent(html_4df0a5016328ef7f452abf86616a25e7);
+            
+        
+
+        marker_b4a040f035e72e178b883aa7e8783213.bindPopup(popup_2e41c5c5eea7cd279007c371b6a0a27f)
+        ;
+
+        
+    
+    
+            marker_b4a040f035e72e178b883aa7e8783213.bindTooltip(
+                `<div>
+                     Akot
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b4a040f035e72e178b883aa7e8783213.setIcon(icon_bdc8d3cef1ac2ab977893c41c743df6a);
+            
+    
+            var marker_05e5953eb9607021c00f0375464aee0d = L.marker(
+                [20.066667, 78.95],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_34b4653fb03bd66ac870af88b4f38e49 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b8a1c92df9750774aee438b3beb9dbc = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c3c280af4544a37712ee98631ad49d72 = $(`<div id="html_c3c280af4544a37712ee98631ad49d72" style="width: 100.0%; height: 100.0%;"><b>Arni</b><br>FindType: Associated coin(s)<br>Metal: Bronze<br>Issuer: King Suryamitra</div>`)[0];
+                popup_3b8a1c92df9750774aee438b3beb9dbc.setContent(html_c3c280af4544a37712ee98631ad49d72);
+            
+        
+
+        marker_05e5953eb9607021c00f0375464aee0d.bindPopup(popup_3b8a1c92df9750774aee438b3beb9dbc)
+        ;
+
+        
+    
+    
+            marker_05e5953eb9607021c00f0375464aee0d.bindTooltip(
+                `<div>
+                     Arni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_05e5953eb9607021c00f0375464aee0d.setIcon(icon_34b4653fb03bd66ac870af88b4f38e49);
+            
+    
+            var marker_99d81b55822bd0175f0743bdc4c6dca8 = L.marker(
+                [20.066667, 78.95],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_f122de0dd0bc737f6ad9ec72a733ba6b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19a17819533f4cd103aa1ccf1a53479f = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_e04b26300a958b17de6b1579020745f6 = $(`<div id="html_e04b26300a958b17de6b1579020745f6" style="width: 100.0%; height: 100.0%;"><b>Arni</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Unknown</div>`)[0];
+                popup_19a17819533f4cd103aa1ccf1a53479f.setContent(html_e04b26300a958b17de6b1579020745f6);
+            
+        
+
+        marker_99d81b55822bd0175f0743bdc4c6dca8.bindPopup(popup_19a17819533f4cd103aa1ccf1a53479f)
+        ;
+
+        
+    
+    
+            marker_99d81b55822bd0175f0743bdc4c6dca8.bindTooltip(
+                `<div>
+                     Arni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_99d81b55822bd0175f0743bdc4c6dca8.setIcon(icon_f122de0dd0bc737f6ad9ec72a733ba6b);
+            
+    
+            var marker_bccc5aad50eb6897b044a5c8f6bcebaf = L.marker(
+                [20.634911, 79.139686],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_9fd720b53e66cdf757f62651e1cb06f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e51c6c3825e05d3a37f5dc159a82659 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_46fb35c6f6bd23d41b4a4c7b0a3777b1 = $(`<div id="html_46fb35c6f6bd23d41b4a4c7b0a3777b1" style="width: 100.0%; height: 100.0%;"><b>Arvi</b><br>FindType: Coin Hoard<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_0e51c6c3825e05d3a37f5dc159a82659.setContent(html_46fb35c6f6bd23d41b4a4c7b0a3777b1);
+            
+        
+
+        marker_bccc5aad50eb6897b044a5c8f6bcebaf.bindPopup(popup_0e51c6c3825e05d3a37f5dc159a82659)
+        ;
+
+        
+    
+    
+            marker_bccc5aad50eb6897b044a5c8f6bcebaf.bindTooltip(
+                `<div>
+                     Arvi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bccc5aad50eb6897b044a5c8f6bcebaf.setIcon(icon_9fd720b53e66cdf757f62651e1cb06f1);
+            
+    
+            var marker_a47c9bd766146a7c75d6b92c7a7afbd8 = L.marker(
+                [20.938092, 77.779514],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_d386934a00fd2f917b9de475926e0930 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc0db594c32935ed8123cb749c9c4b1b = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ece95dc42ce66737b9c7ad169bcdf498 = $(`<div id="html_ece95dc42ce66737b9c7ad169bcdf498" style="width: 100.0%; height: 100.0%;"><b>Amravati</b><br>FindType: Coin Hoard<br>Metal: Unknown<br>Issuer: Mahakshatapa Damajadashri ?</div>`)[0];
+                popup_fc0db594c32935ed8123cb749c9c4b1b.setContent(html_ece95dc42ce66737b9c7ad169bcdf498);
+            
+        
+
+        marker_a47c9bd766146a7c75d6b92c7a7afbd8.bindPopup(popup_fc0db594c32935ed8123cb749c9c4b1b)
+        ;
+
+        
+    
+    
+            marker_a47c9bd766146a7c75d6b92c7a7afbd8.bindTooltip(
+                `<div>
+                     Amravati
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a47c9bd766146a7c75d6b92c7a7afbd8.setIcon(icon_d386934a00fd2f917b9de475926e0930);
+            
+    
+            var marker_5aee394dafc83d538b87ad9482a71699 = L.marker(
+                [20.532858, 76.182803],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_e059fa6ae213281f49adfa00070ac454 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b38b8eacd48dc0d7598de79c652d353c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_37b08729adae687d7b7c8c8ab99fc335 = $(`<div id="html_37b08729adae687d7b7c8c8ab99fc335" style="width: 100.0%; height: 100.0%;"><b>Buldana</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_b38b8eacd48dc0d7598de79c652d353c.setContent(html_37b08729adae687d7b7c8c8ab99fc335);
+            
+        
+
+        marker_5aee394dafc83d538b87ad9482a71699.bindPopup(popup_b38b8eacd48dc0d7598de79c652d353c)
+        ;
+
+        
+    
+    
+            marker_5aee394dafc83d538b87ad9482a71699.bindTooltip(
+                `<div>
+                     Buldana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5aee394dafc83d538b87ad9482a71699.setIcon(icon_e059fa6ae213281f49adfa00070ac454);
+            
+    
+            var marker_1df78eeb5eb81568fc7b9b12661c20c2 = L.marker(
+                [21.170375, 79.649964],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_7f2131c24368cb5c40932e39665b1919 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d08f0de9808aa2b0bac6402e38f8027 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1c28fb713c737fc75607ff31895df4a3 = $(`<div id="html_1c28fb713c737fc75607ff31895df4a3" style="width: 100.0%; height: 100.0%;"><b>Bhandara</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_4d08f0de9808aa2b0bac6402e38f8027.setContent(html_1c28fb713c737fc75607ff31895df4a3);
+            
+        
+
+        marker_1df78eeb5eb81568fc7b9b12661c20c2.bindPopup(popup_4d08f0de9808aa2b0bac6402e38f8027)
+        ;
+
+        
+    
+    
+            marker_1df78eeb5eb81568fc7b9b12661c20c2.bindTooltip(
+                `<div>
+                     Bhandara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1df78eeb5eb81568fc7b9b12661c20c2.setIcon(icon_7f2131c24368cb5c40932e39665b1919);
+            
+    
+            var marker_80605e70f4532206f3d169043c06b39a = L.marker(
+                [21.170375, 79.649964],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_4949971c056df9172d1e38e16cc340bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7663125060a35f0cd180a6aefcb975a0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6bac3b351fb2f132a7fff8a5561b01e9 = $(`<div id="html_6bac3b351fb2f132a7fff8a5561b01e9" style="width: 100.0%; height: 100.0%;"><b>Bhandara</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_7663125060a35f0cd180a6aefcb975a0.setContent(html_6bac3b351fb2f132a7fff8a5561b01e9);
+            
+        
+
+        marker_80605e70f4532206f3d169043c06b39a.bindPopup(popup_7663125060a35f0cd180a6aefcb975a0)
+        ;
+
+        
+    
+    
+            marker_80605e70f4532206f3d169043c06b39a.bindTooltip(
+                `<div>
+                     Bhandara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_80605e70f4532206f3d169043c06b39a.setIcon(icon_4949971c056df9172d1e38e16cc340bd);
+            
+    
+            var marker_ce9a765b4d5426e6f021f45f7769a8bc = L.marker(
+                [20.906169, 77.603503],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_f32cf616c37f6a248d478c217419ab2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1663456ad890e86348005dfca876e4ee = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_724d93f74d35c40051a053ea50cf371c = $(`<div id="html_724d93f74d35c40051a053ea50cf371c" style="width: 100.0%; height: 100.0%;"><b>Bhatkuli </b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Kshatrapa Vishvasena</div>`)[0];
+                popup_1663456ad890e86348005dfca876e4ee.setContent(html_724d93f74d35c40051a053ea50cf371c);
+            
+        
+
+        marker_ce9a765b4d5426e6f021f45f7769a8bc.bindPopup(popup_1663456ad890e86348005dfca876e4ee)
+        ;
+
+        
+    
+    
+            marker_ce9a765b4d5426e6f021f45f7769a8bc.bindTooltip(
+                `<div>
+                     Bhatkuli 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce9a765b4d5426e6f021f45f7769a8bc.setIcon(icon_f32cf616c37f6a248d478c217419ab2d);
+            
+    
+            var marker_fc2e9a102898cc6a56567a33fced0afa = L.marker(
+                [20.603667, 79.867247],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_b88b0732e30f0a56da65d54f14f1f48d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abed2203c7a0d9a06a3571d66b8e8932 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_7400599be2ff4dcb69f6cd838c25bc7e = $(`<div id="html_7400599be2ff4dcb69f6cd838c25bc7e" style="width: 100.0%; height: 100.0%;"><b>Brahmapuri</b><br>FindType: Coin Hoard<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_abed2203c7a0d9a06a3571d66b8e8932.setContent(html_7400599be2ff4dcb69f6cd838c25bc7e);
+            
+        
+
+        marker_fc2e9a102898cc6a56567a33fced0afa.bindPopup(popup_abed2203c7a0d9a06a3571d66b8e8932)
+        ;
+
+        
+    
+    
+            marker_fc2e9a102898cc6a56567a33fced0afa.bindTooltip(
+                `<div>
+                     Brahmapuri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fc2e9a102898cc6a56567a33fced0afa.setIcon(icon_b88b0732e30f0a56da65d54f14f1f48d);
+            
+    
+            var marker_c7b3788f9f48d3cd2222f3b334a78cd0 = L.marker(
+                [20.603667, 79.867247],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_a7cab2ae1e7da8b0c9c578733a118846 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3459cc43b86c73c9aed235066cba4502 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_d2ef96c7c6a0a39b0c3979f0aed7fba9 = $(`<div id="html_d2ef96c7c6a0a39b0c3979f0aed7fba9" style="width: 100.0%; height: 100.0%;"><b>Brahmapuri</b><br>FindType: Coin Hoard<br>Metal: Potin<br>Issuer: Unknown</div>`)[0];
+                popup_3459cc43b86c73c9aed235066cba4502.setContent(html_d2ef96c7c6a0a39b0c3979f0aed7fba9);
+            
+        
+
+        marker_c7b3788f9f48d3cd2222f3b334a78cd0.bindPopup(popup_3459cc43b86c73c9aed235066cba4502)
+        ;
+
+        
+    
+    
+            marker_c7b3788f9f48d3cd2222f3b334a78cd0.bindTooltip(
+                `<div>
+                     Brahmapuri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c7b3788f9f48d3cd2222f3b334a78cd0.setIcon(icon_a7cab2ae1e7da8b0c9c578733a118846);
+            
+    
+            var marker_b1bf7a103b7f776958ddce2df2e60348 = L.marker(
+                [19.95294, 79.296342],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_08e19091424d8368725a90f3b6c0cc33 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a755ab570a012a52d9b41d4b4479aa8b = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_0b22aea59146f6c82ff29295924d356a = $(`<div id="html_0b22aea59146f6c82ff29295924d356a" style="width: 100.0%; height: 100.0%;"><b>Chandrapur</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Unknown</div>`)[0];
+                popup_a755ab570a012a52d9b41d4b4479aa8b.setContent(html_0b22aea59146f6c82ff29295924d356a);
+            
+        
+
+        marker_b1bf7a103b7f776958ddce2df2e60348.bindPopup(popup_a755ab570a012a52d9b41d4b4479aa8b)
+        ;
+
+        
+    
+    
+            marker_b1bf7a103b7f776958ddce2df2e60348.bindTooltip(
+                `<div>
+                     Chandrapur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b1bf7a103b7f776958ddce2df2e60348.setIcon(icon_08e19091424d8368725a90f3b6c0cc33);
+            
+    
+            var marker_eb7ec2dd2ed18d90d5fa093fb6d35295 = L.marker(
+                [20.858964, 76.400406],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_82d15af66e5935c593b54e0dc5b9f8e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5303b63aabcad2524f8c25b024f25f48 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_b93f1f24b859871d64d7d61465678961 = $(`<div id="html_b93f1f24b859871d64d7d61465678961" style="width: 100.0%; height: 100.0%;"><b>Dahigaon</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Traikuta king Dahrasena and western kshatrapas</div>`)[0];
+                popup_5303b63aabcad2524f8c25b024f25f48.setContent(html_b93f1f24b859871d64d7d61465678961);
+            
+        
+
+        marker_eb7ec2dd2ed18d90d5fa093fb6d35295.bindPopup(popup_5303b63aabcad2524f8c25b024f25f48)
+        ;
+
+        
+    
+    
+            marker_eb7ec2dd2ed18d90d5fa093fb6d35295.bindTooltip(
+                `<div>
+                     Dahigaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb7ec2dd2ed18d90d5fa093fb6d35295.setIcon(icon_82d15af66e5935c593b54e0dc5b9f8e9);
+            
+    
+            var marker_9e40e34afd7e6fa42ff81be690578b71 = L.marker(
+                [21.554537, 79.173552],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_b11bc7150666eb0b8e1ace8ac88152ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_888d9d168770b8dd673bac8a92da0e57 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_66c12f0b54b9491f2ff25da0203612ca = $(`<div id="html_66c12f0b54b9491f2ff25da0203612ca" style="width: 100.0%; height: 100.0%;"><b>Ghugusgad</b><br>FindType: Coin Hoard<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_888d9d168770b8dd673bac8a92da0e57.setContent(html_66c12f0b54b9491f2ff25da0203612ca);
+            
+        
+
+        marker_9e40e34afd7e6fa42ff81be690578b71.bindPopup(popup_888d9d168770b8dd673bac8a92da0e57)
+        ;
+
+        
+    
+    
+            marker_9e40e34afd7e6fa42ff81be690578b71.bindTooltip(
+                `<div>
+                     Ghugusgad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9e40e34afd7e6fa42ff81be690578b71.setIcon(icon_b11bc7150666eb0b8e1ace8ac88152ca);
+            
+    
+            var marker_2700abe2a18ef086e1f885a35a71e430 = L.marker(
+                [20.916667, 78.083333],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_686b3cefabd22e9cfd4053f93482f630 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_90d0b7bf11d59135da789122f2a3ce42 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_efad883199279ddd47c67d4b7b0c137c = $(`<div id="html_efad883199279ddd47c67d4b7b0c137c" style="width: 100.0%; height: 100.0%;"><b>Kaundaniyapur </b><br>FindType: Coin hoard<br>Metal: Unknown<br>Issuer: Mahakshatrapa Vijayasena, Mahakshatrapa Rudrasena II, Kshatrapa Vishvasena, Kshatrapa Rudrasimha II</div>`)[0];
+                popup_90d0b7bf11d59135da789122f2a3ce42.setContent(html_efad883199279ddd47c67d4b7b0c137c);
+            
+        
+
+        marker_2700abe2a18ef086e1f885a35a71e430.bindPopup(popup_90d0b7bf11d59135da789122f2a3ce42)
+        ;
+
+        
+    
+    
+            marker_2700abe2a18ef086e1f885a35a71e430.bindTooltip(
+                `<div>
+                     Kaundaniyapur 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2700abe2a18ef086e1f885a35a71e430.setIcon(icon_686b3cefabd22e9cfd4053f93482f630);
+            
+    
+            var marker_d2f205eb862310c08bf524780b47e63b = L.marker(
+                [20.95, 77.516667],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_dfea0979fa7729d5a4ead4d856bb9eb5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_932395ce24df8ecc9500653830e9dd00 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_121ded1e3efde43e3e6ca65c33f00769 = $(`<div id="html_121ded1e3efde43e3e6ca65c33f00769" style="width: 100.0%; height: 100.0%;"><b>Kholapur</b><br>FindType: Associated coin(s)<br>Metal: 1 Copper and other unknown<br>Issuer: Unknown</div>`)[0];
+                popup_932395ce24df8ecc9500653830e9dd00.setContent(html_121ded1e3efde43e3e6ca65c33f00769);
+            
+        
+
+        marker_d2f205eb862310c08bf524780b47e63b.bindPopup(popup_932395ce24df8ecc9500653830e9dd00)
+        ;
+
+        
+    
+    
+            marker_d2f205eb862310c08bf524780b47e63b.bindTooltip(
+                `<div>
+                     Kholapur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d2f205eb862310c08bf524780b47e63b.setIcon(icon_dfea0979fa7729d5a4ead4d856bb9eb5);
+            
+    
+            var marker_abf585a59e9b30f4caca60406c061b3c = L.marker(
+                [20.856133, 76.827517],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_03ccb763709565783effc84f6ffea3a4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf8c24af5bf3ee089b60310eae018b36 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a7ff6934205686592216dd3e4bf469f5 = $(`<div id="html_a7ff6934205686592216dd3e4bf469f5" style="width: 100.0%; height: 100.0%;"><b>Karanja</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Rudrasena II </div>`)[0];
+                popup_cf8c24af5bf3ee089b60310eae018b36.setContent(html_a7ff6934205686592216dd3e4bf469f5);
+            
+        
+
+        marker_abf585a59e9b30f4caca60406c061b3c.bindPopup(popup_cf8c24af5bf3ee089b60310eae018b36)
+        ;
+
+        
+    
+    
+            marker_abf585a59e9b30f4caca60406c061b3c.bindTooltip(
+                `<div>
+                     Karanja
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_abf585a59e9b30f4caca60406c061b3c.setIcon(icon_03ccb763709565783effc84f6ffea3a4);
+            
+    
+            var marker_ad9565e95afac0463ffae240388b399e = L.marker(
+                [20.822044, 76.763967],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_3c39a7cca352cb4e015376801ea76212 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4d798809dbd978c97c1871946d87e26 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_9654450150c074b1f5e14bca934ba686 = $(`<div id="html_9654450150c074b1f5e14bca934ba686" style="width: 100.0%; height: 100.0%;"><b>Lohara</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_a4d798809dbd978c97c1871946d87e26.setContent(html_9654450150c074b1f5e14bca934ba686);
+            
+        
+
+        marker_ad9565e95afac0463ffae240388b399e.bindPopup(popup_a4d798809dbd978c97c1871946d87e26)
+        ;
+
+        
+    
+    
+            marker_ad9565e95afac0463ffae240388b399e.bindTooltip(
+                `<div>
+                     Lohara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ad9565e95afac0463ffae240388b399e.setIcon(icon_3c39a7cca352cb4e015376801ea76212);
+            
+    
+            var marker_dd0fbd7b81a62e30373fd5ac224d8835 = L.marker(
+                [20.555444, 79.162942],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_f56467f79916db4932411883af4ccf90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_23a8d0ec03d999acbbc93191271f53bc = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_492843b56e405cf248bef685259b6c87 = $(`<div id="html_492843b56e405cf248bef685259b6c87" style="width: 100.0%; height: 100.0%;"><b>Mangrul</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_23a8d0ec03d999acbbc93191271f53bc.setContent(html_492843b56e405cf248bef685259b6c87);
+            
+        
+
+        marker_dd0fbd7b81a62e30373fd5ac224d8835.bindPopup(popup_23a8d0ec03d999acbbc93191271f53bc)
+        ;
+
+        
+    
+    
+            marker_dd0fbd7b81a62e30373fd5ac224d8835.bindTooltip(
+                `<div>
+                     Mangrul
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dd0fbd7b81a62e30373fd5ac224d8835.setIcon(icon_f56467f79916db4932411883af4ccf90);
+            
+    
+            var marker_3686dd66ffd8c61e03f74bead98f4616 = L.marker(
+                [20.239489, 77.00045],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_ed7ac1d247b20055feba5e1137728c87 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_582003006360574f24ca65763f5268ed = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c1a7d02177ed9816c5c47a6a8ef46238 = $(`<div id="html_c1a7d02177ed9816c5c47a6a8ef46238" style="width: 100.0%; height: 100.0%;"><b>Malegav</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_582003006360574f24ca65763f5268ed.setContent(html_c1a7d02177ed9816c5c47a6a8ef46238);
+            
+        
+
+        marker_3686dd66ffd8c61e03f74bead98f4616.bindPopup(popup_582003006360574f24ca65763f5268ed)
+        ;
+
+        
+    
+    
+            marker_3686dd66ffd8c61e03f74bead98f4616.bindTooltip(
+                `<div>
+                     Malegav
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3686dd66ffd8c61e03f74bead98f4616.setIcon(icon_ed7ac1d247b20055feba5e1137728c87);
+            
+    
+            var marker_2aa7c51d86bf7216cd22e52d01b1cb87 = L.marker(
+                [20.767422, 77.479539],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_65848cc5fc2a9ebed434340d1d545f5b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cfe7a6d8d2f4049989e89cac8ee79e3f = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8d71d6a2b4d55efcd1d251f8d2e4ade0 = $(`<div id="html_8d71d6a2b4d55efcd1d251f8d2e4ade0" style="width: 100.0%; height: 100.0%;"><b>Mana</b><br>FindType: Coin Hoard<br>Metal: Copper coins with silver coating<br>Issuer: Unknown</div>`)[0];
+                popup_cfe7a6d8d2f4049989e89cac8ee79e3f.setContent(html_8d71d6a2b4d55efcd1d251f8d2e4ade0);
+            
+        
+
+        marker_2aa7c51d86bf7216cd22e52d01b1cb87.bindPopup(popup_cfe7a6d8d2f4049989e89cac8ee79e3f)
+        ;
+
+        
+    
+    
+            marker_2aa7c51d86bf7216cd22e52d01b1cb87.bindTooltip(
+                `<div>
+                     Mana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2aa7c51d86bf7216cd22e52d01b1cb87.setIcon(icon_65848cc5fc2a9ebed434340d1d545f5b);
+            
+    
+            var marker_d643d4214f7f142c34fbd38c21509125 = L.marker(
+                [20.767422, 77.479539],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_e5a41a9a6b0963061ade81219c37b8ab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_75a3859525b901fe341465336c1b2124 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_41f0c07d68576658a671a637cb5395de = $(`<div id="html_41f0c07d68576658a671a637cb5395de" style="width: 100.0%; height: 100.0%;"><b>Mana</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_75a3859525b901fe341465336c1b2124.setContent(html_41f0c07d68576658a671a637cb5395de);
+            
+        
+
+        marker_d643d4214f7f142c34fbd38c21509125.bindPopup(popup_75a3859525b901fe341465336c1b2124)
+        ;
+
+        
+    
+    
+            marker_d643d4214f7f142c34fbd38c21509125.bindTooltip(
+                `<div>
+                     Mana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d643d4214f7f142c34fbd38c21509125.setIcon(icon_e5a41a9a6b0963061ade81219c37b8ab);
+            
+    
+            var marker_af67944437dc2acde4ac834a50d09719 = L.marker(
+                [20.95517, 79.45764],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_7fbaef6224952da5eb02beb440af2f95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1ddfdafd8ab921a916c11e4abe6f99b7 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f69805cf138b784643bf4061808c01c9 = $(`<div id="html_f69805cf138b784643bf4061808c01c9" style="width: 100.0%; height: 100.0%;"><b>Mandhal (Rashtriya Vidhyalay)</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: nan</div>`)[0];
+                popup_1ddfdafd8ab921a916c11e4abe6f99b7.setContent(html_f69805cf138b784643bf4061808c01c9);
+            
+        
+
+        marker_af67944437dc2acde4ac834a50d09719.bindPopup(popup_1ddfdafd8ab921a916c11e4abe6f99b7)
+        ;
+
+        
+    
+    
+            marker_af67944437dc2acde4ac834a50d09719.bindTooltip(
+                `<div>
+                     Mandhal (Rashtriya Vidhyalay)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af67944437dc2acde4ac834a50d09719.setIcon(icon_7fbaef6224952da5eb02beb440af2f95);
+            
+    
+            var marker_12cb88306ad87d0f4627b25fb1b33b18 = L.marker(
+                [20.95287, 79.46045],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_286384e66943546f9131f33454c977c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f957bd6e1b0009bb64e9b107305fbc5a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8f10eabfc7face9a39260d3e9c652b25 = $(`<div id="html_8f10eabfc7face9a39260d3e9c652b25" style="width: 100.0%; height: 100.0%;"><b>Mandhal</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Unknown</div>`)[0];
+                popup_f957bd6e1b0009bb64e9b107305fbc5a.setContent(html_8f10eabfc7face9a39260d3e9c652b25);
+            
+        
+
+        marker_12cb88306ad87d0f4627b25fb1b33b18.bindPopup(popup_f957bd6e1b0009bb64e9b107305fbc5a)
+        ;
+
+        
+    
+    
+            marker_12cb88306ad87d0f4627b25fb1b33b18.bindTooltip(
+                `<div>
+                     Mandhal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_12cb88306ad87d0f4627b25fb1b33b18.setIcon(icon_286384e66943546f9131f33454c977c2);
+            
+    
+            var marker_00d38a0f269cd70e5e9283da1305e437 = L.marker(
+                [20.730017, 77.367639],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_20b2d1af699ae78b08f99b091dde1ffe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ccc0753aa1328a238feb05c1fa56ad7c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1d8d2b7fb4cbcd592214a6fdb385cf33 = $(`<div id="html_1d8d2b7fb4cbcd592214a6fdb385cf33" style="width: 100.0%; height: 100.0%;"><b>Murthijapur</b><br>FindType: Associated coin(s)<br>Metal: Gold<br>Issuer: Trajan</div>`)[0];
+                popup_ccc0753aa1328a238feb05c1fa56ad7c.setContent(html_1d8d2b7fb4cbcd592214a6fdb385cf33);
+            
+        
+
+        marker_00d38a0f269cd70e5e9283da1305e437.bindPopup(popup_ccc0753aa1328a238feb05c1fa56ad7c)
+        ;
+
+        
+    
+    
+            marker_00d38a0f269cd70e5e9283da1305e437.bindTooltip(
+                `<div>
+                     Murthijapur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_00d38a0f269cd70e5e9283da1305e437.setIcon(icon_20b2d1af699ae78b08f99b091dde1ffe);
+            
+    
+            var marker_aafc38e032a55a4c8dcd1d40e9269d0f = L.marker(
+                [21.151031, 79.078061],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_3c75eeac7f1bf372e1915d801abc64c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6f504a09b20f11e00db6a693cc7b7948 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_73189f6c50202f4da00a7146962004c0 = $(`<div id="html_73189f6c50202f4da00a7146962004c0" style="width: 100.0%; height: 100.0%;"><b>Nagpur Musuem</b><br>FindType: Uncertain coin<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_6f504a09b20f11e00db6a693cc7b7948.setContent(html_73189f6c50202f4da00a7146962004c0);
+            
+        
+
+        marker_aafc38e032a55a4c8dcd1d40e9269d0f.bindPopup(popup_6f504a09b20f11e00db6a693cc7b7948)
+        ;
+
+        
+    
+    
+            marker_aafc38e032a55a4c8dcd1d40e9269d0f.bindTooltip(
+                `<div>
+                     Nagpur Musuem
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aafc38e032a55a4c8dcd1d40e9269d0f.setIcon(icon_3c75eeac7f1bf372e1915d801abc64c3);
+            
+    
+            var marker_8be93204e8f5b079adf6fd29c9952898 = L.marker(
+                [21.145878, 79.08815],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_8b7f03d44d4e80ed5c051fed93ca462b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_600b7987a3afb312fb8978ae8ea9088c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ae4e755b774622e51629963bcf4bbe75 = $(`<div id="html_ae4e755b774622e51629963bcf4bbe75" style="width: 100.0%; height: 100.0%;"><b>Nagpur</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_600b7987a3afb312fb8978ae8ea9088c.setContent(html_ae4e755b774622e51629963bcf4bbe75);
+            
+        
+
+        marker_8be93204e8f5b079adf6fd29c9952898.bindPopup(popup_600b7987a3afb312fb8978ae8ea9088c)
+        ;
+
+        
+    
+    
+            marker_8be93204e8f5b079adf6fd29c9952898.bindTooltip(
+                `<div>
+                     Nagpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8be93204e8f5b079adf6fd29c9952898.setIcon(icon_8b7f03d44d4e80ed5c051fed93ca462b);
+            
+    
+            var marker_a83ec10cd086d21aadd6b56d9a17ef0e = L.marker(
+                [21.494956, 80.210786],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_416e351d0c98bea214b2f9c94d1471c5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_062680c7e44fc3e1e9981b1bc7627288 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2daffe532884d0f9b3ff9ad0ed3dd9e4 = $(`<div id="html_2daffe532884d0f9b3ff9ad0ed3dd9e4" style="width: 100.0%; height: 100.0%;"><b>Nagara</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Unknown</div>`)[0];
+                popup_062680c7e44fc3e1e9981b1bc7627288.setContent(html_2daffe532884d0f9b3ff9ad0ed3dd9e4);
+            
+        
+
+        marker_a83ec10cd086d21aadd6b56d9a17ef0e.bindPopup(popup_062680c7e44fc3e1e9981b1bc7627288)
+        ;
+
+        
+    
+    
+            marker_a83ec10cd086d21aadd6b56d9a17ef0e.bindTooltip(
+                `<div>
+                     Nagara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a83ec10cd086d21aadd6b56d9a17ef0e.setIcon(icon_416e351d0c98bea214b2f9c94d1471c5);
+            
+    
+            var marker_416f7f19e6e4aaf48970d2e169aefdaf = L.marker(
+                [21.038594, 79.431311],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_ca2b99fbf1dd9b3bade5273627dc7c5d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d2e9a3eff89704ed2e812b109aeeb45 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_d2f54190929234b9188c1b9d94ecd9d1 = $(`<div id="html_d2f54190929234b9188c1b9d94ecd9d1" style="width: 100.0%; height: 100.0%;"><b>Newri</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_4d2e9a3eff89704ed2e812b109aeeb45.setContent(html_d2f54190929234b9188c1b9d94ecd9d1);
+            
+        
+
+        marker_416f7f19e6e4aaf48970d2e169aefdaf.bindPopup(popup_4d2e9a3eff89704ed2e812b109aeeb45)
+        ;
+
+        
+    
+    
+            marker_416f7f19e6e4aaf48970d2e169aefdaf.bindTooltip(
+                `<div>
+                     Newri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_416f7f19e6e4aaf48970d2e169aefdaf.setIcon(icon_ca2b99fbf1dd9b3bade5273627dc7c5d);
+            
+    
+            var marker_543d49ee933ab73956c9257aec119797 = L.marker(
+                [21.038594, 79.431311],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_62861529d267758904464705d64e5d69 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce593274ac5a3667ddf90467e1906797 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_23f9a612c76c495deafba8af9caef064 = $(`<div id="html_23f9a612c76c495deafba8af9caef064" style="width: 100.0%; height: 100.0%;"><b>Newri</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_ce593274ac5a3667ddf90467e1906797.setContent(html_23f9a612c76c495deafba8af9caef064);
+            
+        
+
+        marker_543d49ee933ab73956c9257aec119797.bindPopup(popup_ce593274ac5a3667ddf90467e1906797)
+        ;
+
+        
+    
+    
+            marker_543d49ee933ab73956c9257aec119797.bindTooltip(
+                `<div>
+                     Newri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_543d49ee933ab73956c9257aec119797.setIcon(icon_62861529d267758904464705d64e5d69);
+            
+    
+            var marker_2e798ecb18d214300d78a66e9cbbaa89 = L.marker(
+                [20.600528, 78.0594],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_dd593517b3781b15b0d75ede4d9e7f3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3845fd83243749be295599108d731ad5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_de1bbce27b7c242f39f002b8cd619c08 = $(`<div id="html_de1bbce27b7c242f39f002b8cd619c08" style="width: 100.0%; height: 100.0%;"><b>Pahur </b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_3845fd83243749be295599108d731ad5.setContent(html_de1bbce27b7c242f39f002b8cd619c08);
+            
+        
+
+        marker_2e798ecb18d214300d78a66e9cbbaa89.bindPopup(popup_3845fd83243749be295599108d731ad5)
+        ;
+
+        
+    
+    
+            marker_2e798ecb18d214300d78a66e9cbbaa89.bindTooltip(
+                `<div>
+                     Pahur 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e798ecb18d214300d78a66e9cbbaa89.setIcon(icon_dd593517b3781b15b0d75ede4d9e7f3e);
+            
+    
+            var marker_30fb1025b85f1d362ebcf61340de8f4f = L.marker(
+                [20.793947, 79.636917],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_dd0a873ca59a3d57a44cd7029531b253 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86734e9c2e3fc0ff24e4e5e98a6b3bf3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c35efbca24b8b3dcdc2f3f9903e14153 = $(`<div id="html_c35efbca24b8b3dcdc2f3f9903e14153" style="width: 100.0%; height: 100.0%;"><b>Pauni</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Damabhadra or Dimabhadra.</div>`)[0];
+                popup_86734e9c2e3fc0ff24e4e5e98a6b3bf3.setContent(html_c35efbca24b8b3dcdc2f3f9903e14153);
+            
+        
+
+        marker_30fb1025b85f1d362ebcf61340de8f4f.bindPopup(popup_86734e9c2e3fc0ff24e4e5e98a6b3bf3)
+        ;
+
+        
+    
+    
+            marker_30fb1025b85f1d362ebcf61340de8f4f.bindTooltip(
+                `<div>
+                     Pauni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_30fb1025b85f1d362ebcf61340de8f4f.setIcon(icon_dd0a873ca59a3d57a44cd7029531b253);
+            
+    
+            var marker_a70f9623983593ec492f48f6b04c5da2 = L.marker(
+                [20.793947, 79.636917],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_728fe9d49be8a44834a1d1659112aa73 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d28976a8be7ff2445a69d4b7e2aa0ce7 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_9e9ddf195f7a415ff260f024ad949909 = $(`<div id="html_9e9ddf195f7a415ff260f024ad949909" style="width: 100.0%; height: 100.0%;"><b>Pauni</b><br>FindType: Single Coin<br>Metal: Bronze<br>Issuer: Dimabhaga.</div>`)[0];
+                popup_d28976a8be7ff2445a69d4b7e2aa0ce7.setContent(html_9e9ddf195f7a415ff260f024ad949909);
+            
+        
+
+        marker_a70f9623983593ec492f48f6b04c5da2.bindPopup(popup_d28976a8be7ff2445a69d4b7e2aa0ce7)
+        ;
+
+        
+    
+    
+            marker_a70f9623983593ec492f48f6b04c5da2.bindTooltip(
+                `<div>
+                     Pauni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a70f9623983593ec492f48f6b04c5da2.setIcon(icon_728fe9d49be8a44834a1d1659112aa73);
+            
+    
+            var marker_77790eb44921d84064d03bd80a871389 = L.marker(
+                [20.793947, 79.636917],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_106c34ae5ade1aa7bbe463a3738b0621 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_143b7859e2ef43fc990244bfa39606d5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a9112254c9c7cc5fcddd88c8ea4e6533 = $(`<div id="html_a9112254c9c7cc5fcddd88c8ea4e6533" style="width: 100.0%; height: 100.0%;"><b>Pauni</b><br>FindType: Single Coin<br>Metal: Copper<br>Issuer: Unknown</div>`)[0];
+                popup_143b7859e2ef43fc990244bfa39606d5.setContent(html_a9112254c9c7cc5fcddd88c8ea4e6533);
+            
+        
+
+        marker_77790eb44921d84064d03bd80a871389.bindPopup(popup_143b7859e2ef43fc990244bfa39606d5)
+        ;
+
+        
+    
+    
+            marker_77790eb44921d84064d03bd80a871389.bindTooltip(
+                `<div>
+                     Pauni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77790eb44921d84064d03bd80a871389.setIcon(icon_106c34ae5ade1aa7bbe463a3738b0621);
+            
+    
+            var marker_cda6d17fa390d94913d544cda7d33e5d = L.marker(
+                [20.793947, 79.636917],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_fe4d072e764056165a27f00f447f1b68 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1a975f1afbd6ddcc0845d473d029a2eb = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_41f536d7e8b45c609d24b15fc37b548c = $(`<div id="html_41f536d7e8b45c609d24b15fc37b548c" style="width: 100.0%; height: 100.0%;"><b>Pauni</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Aryadata</div>`)[0];
+                popup_1a975f1afbd6ddcc0845d473d029a2eb.setContent(html_41f536d7e8b45c609d24b15fc37b548c);
+            
+        
+
+        marker_cda6d17fa390d94913d544cda7d33e5d.bindPopup(popup_1a975f1afbd6ddcc0845d473d029a2eb)
+        ;
+
+        
+    
+    
+            marker_cda6d17fa390d94913d544cda7d33e5d.bindTooltip(
+                `<div>
+                     Pauni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cda6d17fa390d94913d544cda7d33e5d.setIcon(icon_fe4d072e764056165a27f00f447f1b68);
+            
+    
+            var marker_c2ecc456ebc218df2eff25de237312aa = L.marker(
+                [20.781153, 78.670861],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_8048669c1039fc38b989f2870570f90a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8f768cddbc629d12e5fad42654bfa94f = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_4ef12debbd109bab3f6dd8deeb30418e = $(`<div id="html_4ef12debbd109bab3f6dd8deeb30418e" style="width: 100.0%; height: 100.0%;"><b>Paunar</b><br>FindType: Associated coin(s)<br>Metal: Silver<br>Issuer: Kshatrapa Rudrasimha II</div>`)[0];
+                popup_8f768cddbc629d12e5fad42654bfa94f.setContent(html_4ef12debbd109bab3f6dd8deeb30418e);
+            
+        
+
+        marker_c2ecc456ebc218df2eff25de237312aa.bindPopup(popup_8f768cddbc629d12e5fad42654bfa94f)
+        ;
+
+        
+    
+    
+            marker_c2ecc456ebc218df2eff25de237312aa.bindTooltip(
+                `<div>
+                     Paunar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c2ecc456ebc218df2eff25de237312aa.setIcon(icon_8048669c1039fc38b989f2870570f90a);
+            
+    
+            var marker_40c452b621251654ef6d9db30b9eeb99 = L.marker(
+                [20.781153, 78.670861],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_162670818f09d3997328a0ae969fed41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ae462c4adcf11917f2ca8a0f84a2c2f5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_457941db70ebc327dcd510144cc2bf2f = $(`<div id="html_457941db70ebc327dcd510144cc2bf2f" style="width: 100.0%; height: 100.0%;"><b>Paunar</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Suryamitra</div>`)[0];
+                popup_ae462c4adcf11917f2ca8a0f84a2c2f5.setContent(html_457941db70ebc327dcd510144cc2bf2f);
+            
+        
+
+        marker_40c452b621251654ef6d9db30b9eeb99.bindPopup(popup_ae462c4adcf11917f2ca8a0f84a2c2f5)
+        ;
+
+        
+    
+    
+            marker_40c452b621251654ef6d9db30b9eeb99.bindTooltip(
+                `<div>
+                     Paunar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_40c452b621251654ef6d9db30b9eeb99.setIcon(icon_162670818f09d3997328a0ae969fed41);
+            
+    
+            var marker_8742481faaaf3d65e74f733e6db819f2 = L.marker(
+                [20.781153, 78.670861],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_49b73761b856230b5d2e31cb1acbcd49 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f029a8d9c83f2e063f8d46d116562567 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_66d7742c69d72ac5b88c3fd206f6dd23 = $(`<div id="html_66d7742c69d72ac5b88c3fd206f6dd23" style="width: 100.0%; height: 100.0%;"><b>Paunar</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Mitras and Bhadras;  king Subandhu. Kalachuri king Krishnaraja, Sankaragana and Bhudharaja </div>`)[0];
+                popup_f029a8d9c83f2e063f8d46d116562567.setContent(html_66d7742c69d72ac5b88c3fd206f6dd23);
+            
+        
+
+        marker_8742481faaaf3d65e74f733e6db819f2.bindPopup(popup_f029a8d9c83f2e063f8d46d116562567)
+        ;
+
+        
+    
+    
+            marker_8742481faaaf3d65e74f733e6db819f2.bindTooltip(
+                `<div>
+                     Paunar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8742481faaaf3d65e74f733e6db819f2.setIcon(icon_49b73761b856230b5d2e31cb1acbcd49);
+            
+    
+            var marker_d6c83da136ec47d0152d728fd555cc94 = L.marker(
+                [20.781153, 78.670861],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_c6a7b73992034ecc348afacdfcbd7f3c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4f8378c7bb909ae67a5ed0574e4de632 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_cb78e92fd6df8530a0b12169b9159870 = $(`<div id="html_cb78e92fd6df8530a0b12169b9159870" style="width: 100.0%; height: 100.0%;"><b>Paunar</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Chhimuka</div>`)[0];
+                popup_4f8378c7bb909ae67a5ed0574e4de632.setContent(html_cb78e92fd6df8530a0b12169b9159870);
+            
+        
+
+        marker_d6c83da136ec47d0152d728fd555cc94.bindPopup(popup_4f8378c7bb909ae67a5ed0574e4de632)
+        ;
+
+        
+    
+    
+            marker_d6c83da136ec47d0152d728fd555cc94.bindTooltip(
+                `<div>
+                     Paunar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d6c83da136ec47d0152d728fd555cc94.setIcon(icon_c6a7b73992034ecc348afacdfcbd7f3c);
+            
+    
+            var marker_56e3f5c5bf00e165a41536a69e750ae4 = L.marker(
+                [20.781153, 78.670861],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_2dc55efa47c6f0a26097d75d58595f08 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c190fe3088a4780f160bb3b929a26f2d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_db9206e2df497e846345964313d99400 = $(`<div id="html_db9206e2df497e846345964313d99400" style="width: 100.0%; height: 100.0%;"><b>Paunar</b><br>FindType: Associated coin(s)<br>Metal: Lead<br>Issuer: Unknown</div>`)[0];
+                popup_c190fe3088a4780f160bb3b929a26f2d.setContent(html_db9206e2df497e846345964313d99400);
+            
+        
+
+        marker_56e3f5c5bf00e165a41536a69e750ae4.bindPopup(popup_c190fe3088a4780f160bb3b929a26f2d)
+        ;
+
+        
+    
+    
+            marker_56e3f5c5bf00e165a41536a69e750ae4.bindTooltip(
+                `<div>
+                     Paunar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56e3f5c5bf00e165a41536a69e750ae4.setIcon(icon_2dc55efa47c6f0a26097d75d58595f08);
+            
+    
+            var marker_b88793b7596bccdedc5d62cd5bc3f6b8 = L.marker(
+                [19.916667, 77.633333],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_e89ad049586ccf7eaf1793c2d967c800 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_949e4dba5bd380c93d53b2bde82f6766 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c4d9d8b684601a7e0c535ea2ee0b20e5 = $(`<div id="html_c4d9d8b684601a7e0c535ea2ee0b20e5" style="width: 100.0%; height: 100.0%;"><b>Pusad</b><br>FindType: Associated coin(s)<br>Metal: Copper<br>Issuer: Sebaka</div>`)[0];
+                popup_949e4dba5bd380c93d53b2bde82f6766.setContent(html_c4d9d8b684601a7e0c535ea2ee0b20e5);
+            
+        
+
+        marker_b88793b7596bccdedc5d62cd5bc3f6b8.bindPopup(popup_949e4dba5bd380c93d53b2bde82f6766)
+        ;
+
+        
+    
+    
+            marker_b88793b7596bccdedc5d62cd5bc3f6b8.bindTooltip(
+                `<div>
+                     Pusad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b88793b7596bccdedc5d62cd5bc3f6b8.setIcon(icon_e89ad049586ccf7eaf1793c2d967c800);
+            
+    
+            var marker_cb5c5870268a845416c3200dcfcc1cb7 = L.marker(
+                [19.916667, 77.633333],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_54bf41033ba9472893b8f87c922cf5e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0769ad58a970e02266a2147b2afb22ac = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c3ac5710334ea042c81627b79731bfb8 = $(`<div id="html_c3ac5710334ea042c81627b79731bfb8" style="width: 100.0%; height: 100.0%;"><b>Pusad</b><br>FindType: Coin Hoard<br>Metal: Copper and lead<br>Issuer: 1) Sebaka; 2) Vigra; 3) Patalatarita; 4) Kutapada; 5) Mahagramika; 6) Mahagamika Zatamaya; 7) Suryamitra; 8) Subena; 9) Sadavahana</div>`)[0];
+                popup_0769ad58a970e02266a2147b2afb22ac.setContent(html_c3ac5710334ea042c81627b79731bfb8);
+            
+        
+
+        marker_cb5c5870268a845416c3200dcfcc1cb7.bindPopup(popup_0769ad58a970e02266a2147b2afb22ac)
+        ;
+
+        
+    
+    
+            marker_cb5c5870268a845416c3200dcfcc1cb7.bindTooltip(
+                `<div>
+                     Pusad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cb5c5870268a845416c3200dcfcc1cb7.setIcon(icon_54bf41033ba9472893b8f87c922cf5e9);
+            
+    
+            var marker_9101a134a592c4e24adf3cb0ef39be8d = L.marker(
+                [19.916667, 77.633333],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_80afb2e5636c4bbdd44c056006ade200 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af531b569fc2fa33db80e86ce28b047d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2f341f3b5cd6b33abcf59d7da834778b = $(`<div id="html_2f341f3b5cd6b33abcf59d7da834778b" style="width: 100.0%; height: 100.0%;"><b>Pusad</b><br>FindType: Coin Hoard<br>Metal: Copper; Silver<br>Issuer: Sebaka, Surya Mitra, Satkarni and Mahagramikas; Augustus</div>`)[0];
+                popup_af531b569fc2fa33db80e86ce28b047d.setContent(html_2f341f3b5cd6b33abcf59d7da834778b);
+            
+        
+
+        marker_9101a134a592c4e24adf3cb0ef39be8d.bindPopup(popup_af531b569fc2fa33db80e86ce28b047d)
+        ;
+
+        
+    
+    
+            marker_9101a134a592c4e24adf3cb0ef39be8d.bindTooltip(
+                `<div>
+                     Pusad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9101a134a592c4e24adf3cb0ef39be8d.setIcon(icon_80afb2e5636c4bbdd44c056006ade200);
+            
+    
+            var marker_3497faae6999c8cb145d9c3bbbacbe28 = L.marker(
+                [19.969978, 76.780008],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_df56b969769c11a83646ae819e465d94 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e112a55edb99e0f229c8c2b3d260fadf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2dfcce52939e76ef462338a1bfdf19ac = $(`<div id="html_2dfcce52939e76ef462338a1bfdf19ac" style="width: 100.0%; height: 100.0%;"><b>Risod</b><br>FindType: Coin Hoard<br>Metal: Potin<br>Issuer: Siri Satakarni, Yajna Satakarni, Siri Pulumavi, Skanda Satakarni, Kumbha Satakarni, Shivasiri Pulumavi, Maha Satakarni, Vijaya Satakarni</div>`)[0];
+                popup_e112a55edb99e0f229c8c2b3d260fadf.setContent(html_2dfcce52939e76ef462338a1bfdf19ac);
+            
+        
+
+        marker_3497faae6999c8cb145d9c3bbbacbe28.bindPopup(popup_e112a55edb99e0f229c8c2b3d260fadf)
+        ;
+
+        
+    
+    
+            marker_3497faae6999c8cb145d9c3bbbacbe28.bindTooltip(
+                `<div>
+                     Risod
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3497faae6999c8cb145d9c3bbbacbe28.setIcon(icon_df56b969769c11a83646ae819e465d94);
+            
+    
+            var marker_5fe761d93db81b2bcac61987c14f1908 = L.marker(
+                [20.7424, 79.558992],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_42fab898521e4a3572b3b19b9e3e2a52 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_245cf0cf361fc43a855f4390c845cba4 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ab0109481131c0e1306a91727a3e50cd = $(`<div id="html_ab0109481131c0e1306a91727a3e50cd" style="width: 100.0%; height: 100.0%;"><b>Salebhatti</b><br>FindType: Coin Hoard<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_245cf0cf361fc43a855f4390c845cba4.setContent(html_ab0109481131c0e1306a91727a3e50cd);
+            
+        
+
+        marker_5fe761d93db81b2bcac61987c14f1908.bindPopup(popup_245cf0cf361fc43a855f4390c845cba4)
+        ;
+
+        
+    
+    
+            marker_5fe761d93db81b2bcac61987c14f1908.bindTooltip(
+                `<div>
+                     Salebhatti
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5fe761d93db81b2bcac61987c14f1908.setIcon(icon_42fab898521e4a3572b3b19b9e3e2a52);
+            
+    
+            var marker_c9ce88686b21438aeffd5027447f77ad = L.marker(
+                [21.385964, 78.920147],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_700041aa0759e1acf8c33004c25cdbf3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_59996f20cc28e581e0c0660216536ded = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f1981f4ee5fe50ca2550a160d4ee4eeb = $(`<div id="html_f1981f4ee5fe50ca2550a160d4ee4eeb" style="width: 100.0%; height: 100.0%;"><b>Savner</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_59996f20cc28e581e0c0660216536ded.setContent(html_f1981f4ee5fe50ca2550a160d4ee4eeb);
+            
+        
+
+        marker_c9ce88686b21438aeffd5027447f77ad.bindPopup(popup_59996f20cc28e581e0c0660216536ded)
+        ;
+
+        
+    
+    
+            marker_c9ce88686b21438aeffd5027447f77ad.bindTooltip(
+                `<div>
+                     Savner
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c9ce88686b21438aeffd5027447f77ad.setIcon(icon_700041aa0759e1acf8c33004c25cdbf3);
+            
+    
+            var marker_e4440f65d9363770648a7b4b3a18eb8c = L.marker(
+                [21.086969, 79.894264],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_9605c25574419975f3dbee952a92dbe0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3bc686298ba857100db467e0eef69205 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_b44d377a1c83de8f97851e1264f8467f = $(`<div id="html_b44d377a1c83de8f97851e1264f8467f" style="width: 100.0%; height: 100.0%;"><b>Sampewada</b><br>FindType: Coin Parcel<br>Metal: Gold<br>Issuer: Commodus</div>`)[0];
+                popup_3bc686298ba857100db467e0eef69205.setContent(html_b44d377a1c83de8f97851e1264f8467f);
+            
+        
+
+        marker_e4440f65d9363770648a7b4b3a18eb8c.bindPopup(popup_3bc686298ba857100db467e0eef69205)
+        ;
+
+        
+    
+    
+            marker_e4440f65d9363770648a7b4b3a18eb8c.bindTooltip(
+                `<div>
+                     Sampewada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e4440f65d9363770648a7b4b3a18eb8c.setIcon(icon_9605c25574419975f3dbee952a92dbe0);
+            
+    
+            var marker_4118b7938b3b20f4ca1b78430bd89582 = L.marker(
+                [19.978814, 79.176967],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_33a5b002270cd7704348e3129208f79d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b8e9ce931c1503a27fd2588b7f1bc55a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_bc3f6d30e8e8327492daf5679180f7ab = $(`<div id="html_bc3f6d30e8e8327492daf5679180f7ab" style="width: 100.0%; height: 100.0%;"><b>Tadali</b><br>FindType: Coin Parcel<br>Metal: Gold<br>Issuer: Unknown</div>`)[0];
+                popup_b8e9ce931c1503a27fd2588b7f1bc55a.setContent(html_bc3f6d30e8e8327492daf5679180f7ab);
+            
+        
+
+        marker_4118b7938b3b20f4ca1b78430bd89582.bindPopup(popup_b8e9ce931c1503a27fd2588b7f1bc55a)
+        ;
+
+        
+    
+    
+            marker_4118b7938b3b20f4ca1b78430bd89582.bindTooltip(
+                `<div>
+                     Tadali
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4118b7938b3b20f4ca1b78430bd89582.setIcon(icon_33a5b002270cd7704348e3129208f79d);
+            
+    
+            var marker_bd08a4d018c06849f219ddfa1a3191d5 = L.marker(
+                [20.393889, 77.296022],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_c9dca5bd0164b25ec951eb74538b50df = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3aa1788980045d1264a3d626e1f95532 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1cb2735612d34590cf842e68b493217c = $(`<div id="html_1cb2735612d34590cf842e68b493217c" style="width: 100.0%; height: 100.0%;"><b>Tharhala</b><br>FindType: Coin Hoard<br>Metal: Potin<br>Issuer: Srhi Satakarni (III) -(Gautamiputra)- 573 coins; Shri Pulumavi (II)- 174 coins; Shri Satakarni (IV)- 35 coins; Shiva Shri Pulumavi (III)- 32 coins; Shri Skanda Satakarni- 23 coins; Shri Yajna Satakarni- 248 coins; Shri Vijaya Satakarni- 4 coins; Shri Kumbha Satakarna- 56 coins; Shri Karna Satakarni- 7 coins; Shri SakaSatakarni- 4 coins; (Shri) Pulumavi- 4 coins. 365 coins are without legend.</div>`)[0];
+                popup_3aa1788980045d1264a3d626e1f95532.setContent(html_1cb2735612d34590cf842e68b493217c);
+            
+        
+
+        marker_bd08a4d018c06849f219ddfa1a3191d5.bindPopup(popup_3aa1788980045d1264a3d626e1f95532)
+        ;
+
+        
+    
+    
+            marker_bd08a4d018c06849f219ddfa1a3191d5.bindTooltip(
+                `<div>
+                     Tharhala
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bd08a4d018c06849f219ddfa1a3191d5.setIcon(icon_c9dca5bd0164b25ec951eb74538b50df);
+            
+    
+            var marker_d4b022fecf4d1432c4606e5fda821ef1 = L.marker(
+                [20.103181, 77.136214],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_7c57db7187b6d5ea7296222c52d0c10c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cc2a2f9002767b583e92dcb225bcc8e0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_3bb555d9458dab45cc375ff43968ac00 = $(`<div id="html_3bb555d9458dab45cc375ff43968ac00" style="width: 100.0%; height: 100.0%;"><b>Washim</b><br>FindType: Coin Parcel<br>Metal: Silver<br>Issuer: Unknown</div>`)[0];
+                popup_cc2a2f9002767b583e92dcb225bcc8e0.setContent(html_3bb555d9458dab45cc375ff43968ac00);
+            
+        
+
+        marker_d4b022fecf4d1432c4606e5fda821ef1.bindPopup(popup_cc2a2f9002767b583e92dcb225bcc8e0)
+        ;
+
+        
+    
+    
+            marker_d4b022fecf4d1432c4606e5fda821ef1.bindTooltip(
+                `<div>
+                     Washim
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d4b022fecf4d1432c4606e5fda821ef1.setIcon(icon_7c57db7187b6d5ea7296222c52d0c10c);
+            
+    
+            var marker_dafc04cc73eed72152eb456be876ca52 = L.marker(
+                [20.103181, 77.136214],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_45373f348918fb6c02fb495399292de4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_071810b18437525350dce4d33eb21243 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_429e750892ebfa29e896f0c770ade48d = $(`<div id="html_429e750892ebfa29e896f0c770ade48d" style="width: 100.0%; height: 100.0%;"><b>Washim</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer:  Mahakshatrapa Bhartridaman, Mahakshatrapa Vishvasena and Kshatrapa Rudrasena III</div>`)[0];
+                popup_071810b18437525350dce4d33eb21243.setContent(html_429e750892ebfa29e896f0c770ade48d);
+            
+        
+
+        marker_dafc04cc73eed72152eb456be876ca52.bindPopup(popup_071810b18437525350dce4d33eb21243)
+        ;
+
+        
+    
+    
+            marker_dafc04cc73eed72152eb456be876ca52.bindTooltip(
+                `<div>
+                     Washim
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dafc04cc73eed72152eb456be876ca52.setIcon(icon_45373f348918fb6c02fb495399292de4);
+            
+    
+            var marker_925aa27292b125a71f0d81b10f5db00b = L.marker(
+                [20.388239, 78.127731],
+                {
+}
+            ).addTo(feature_group_417d0f1a496ae7f5fff309863f503f33);
+        
+    
+            var icon_a5dfa2cbee9e9c961d74a6b86af2a70c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gold",
+  "iconColor": "white",
+  "icon": "dollar-sign",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf03bd61b30f97a8a4cdf82eb986aeb0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5727c5c2ad3cba26ac53bfac2b7709da = $(`<div id="html_5727c5c2ad3cba26ac53bfac2b7709da" style="width: 100.0%; height: 100.0%;"><b>Yavatmal</b><br>FindType: Associated coin(s)<br>Metal: Unknown<br>Issuer: Unknown</div>`)[0];
+                popup_cf03bd61b30f97a8a4cdf82eb986aeb0.setContent(html_5727c5c2ad3cba26ac53bfac2b7709da);
+            
+        
+
+        marker_925aa27292b125a71f0d81b10f5db00b.bindPopup(popup_cf03bd61b30f97a8a4cdf82eb986aeb0)
+        ;
+
+        
+    
+    
+            marker_925aa27292b125a71f0d81b10f5db00b.bindTooltip(
+                `<div>
+                     Yavatmal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_925aa27292b125a71f0d81b10f5db00b.setIcon(icon_a5dfa2cbee9e9c961d74a6b86af2a70c);
+            
+    
+            feature_group_417d0f1a496ae7f5fff309863f503f33.addTo(map_59c193bb8a94baca023beca762aed124);
+        
+    
+            var feature_group_f8d7d29859e3f6d7b8d2dd1ff410ee32 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_a46aa34b9513580b0b34428559af38be = L.circleMarker(
+                [21.177725, 76.80185],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f8d7d29859e3f6d7b8d2dd1ff410ee32);
+        
+    
+        var popup_3795ab99c1f5ab951566fa70515fcc50 = L.popup({
+  "maxWidth": 180,
+});
+
+        
+            
+                var html_5565098fa9a323293e00ae0652dd19eb = $(`<div id="html_5565098fa9a323293e00ae0652dd19eb" style="width: 100.0%; height: 100.0%;"><b>Padmapur</b><br>FindType: Sculpture (single)</div>`)[0];
+                popup_3795ab99c1f5ab951566fa70515fcc50.setContent(html_5565098fa9a323293e00ae0652dd19eb);
+            
+        
+
+        circle_marker_a46aa34b9513580b0b34428559af38be.bindPopup(popup_3795ab99c1f5ab951566fa70515fcc50)
+        ;
+
+        
+    
+    
+            circle_marker_a46aa34b9513580b0b34428559af38be.bindTooltip(
+                `<div>
+                     Sculpture (single)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_72463079ba3d6707faa595aa372de75b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_a0f6c9d61d0dc99dd14cb13ced527e06 = L.marker(
+                [19.95294, 79.296342],
+                {
+}
+            ).addTo(feature_group_72463079ba3d6707faa595aa372de75b);
+        
+    
+            var icon_5c1848a704a9c57158dff8b93441b018 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "place-of-worship",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_53391a9114aa5aafaf1f012b27f4e410 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_66e72905703ff9d08789e770f8aa624e = $(`<div id="html_66e72905703ff9d08789e770f8aa624e" style="width: 100.0%; height: 100.0%;"><b>Chandrapur</b><br>Type: Cave<br>Affiliation: Unidentified<br>Period: Unknown</div>`)[0];
+                popup_53391a9114aa5aafaf1f012b27f4e410.setContent(html_66e72905703ff9d08789e770f8aa624e);
+            
+        
+
+        marker_a0f6c9d61d0dc99dd14cb13ced527e06.bindPopup(popup_53391a9114aa5aafaf1f012b27f4e410)
+        ;
+
+        
+    
+    
+            marker_a0f6c9d61d0dc99dd14cb13ced527e06.bindTooltip(
+                `<div>
+                     Chandrapur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a0f6c9d61d0dc99dd14cb13ced527e06.setIcon(icon_5c1848a704a9c57158dff8b93441b018);
+            
+    
+            var feature_group_1e875b794ec06c5af182d68709165307 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_b3f177afde6600c0e4125cc6a43c4539 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_d19a06909d3a781d5fccdb75de60aee9 = L.heatLayer(
+                [[19.916667, 77.633333], [19.916667, 77.633333], [19.916667, 77.633333], [19.95294, 79.296342], [19.969978, 76.780008], [19.978814, 79.176967], [20.066667, 78.95], [20.066667, 78.95], [20.103181, 77.136214], [20.103181, 77.136214], [20.239489, 77.00045], [20.388239, 78.127731], [20.393889, 77.296022], [20.393889, 77.296022], [20.532858, 76.182803], [20.555444, 79.162942], [20.600528, 78.0594], [20.603667, 79.867247], [20.603667, 79.867247], [20.634911, 79.139686], [20.708192, 77.008701], [20.730017, 77.367639], [20.7424, 79.558992], [20.767422, 77.479539], [20.767422, 77.479539], [20.781153, 78.670861], [20.781153, 78.670861], [20.781153, 78.670861], [20.781153, 78.670861], [20.781153, 78.670861], [20.793947, 79.636917], [20.793947, 79.636917], [20.793947, 79.636917], [20.793947, 79.636917], [20.822044, 76.763967], [20.856133, 76.827517], [20.858964, 76.400406], [20.906169, 77.603503], [20.916667, 78.083333], [20.938092, 77.779514], [20.95, 77.516667], [20.95287, 79.46045], [20.95517, 79.45764], [20.999636, 79.449992], [20.999636, 79.449992], [20.999636, 79.449992], [21.005575, 79.584553], [21.038594, 79.431311], [21.038594, 79.431311], [21.086969, 79.894264], [21.100006, 77.059803], [21.145878, 79.08815], [21.151031, 79.078061], [21.170375, 79.649964], [21.170375, 79.649964], [21.177725, 76.80185], [21.2583, 77.508858], [21.385964, 78.920147], [21.494956, 80.210786], [21.554537, 79.173552]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 20,
+  "blur": 15,
+  "gradient": {
+  0.2: "blue",
+  0.5: "lime",
+  0.8: "orange",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_d19a06909d3a781d5fccdb75de60aee9.addTo(feature_group_b3f177afde6600c0e4125cc6a43c4539);
+        
+    
+            var layer_control_9d76c96c8f92351d35179c3301f6f254_layers = {
+                base_layers : {
+                    "Topo Map" : tile_layer_0295c45b4dae155a0c895a125b73a9c0,
+                    "Light Base" : tile_layer_fccdbedf2ebd9652720ac2dafcb212f7,
+                    "Satellite" : tile_layer_24aef7822fc2476cf8606289cfb38eb7,
+                },
+                overlays :  {
+                    "Megalith Sites" : feature_group_f9a9b19cc3566d16bf76b3c09d7b3e59,
+                    "Coin Find Sites" : feature_group_417d0f1a496ae7f5fff309863f503f33,
+                    "Spot Finds" : feature_group_f8d7d29859e3f6d7b8d2dd1ff410ee32,
+                    "Religious Sites" : feature_group_72463079ba3d6707faa595aa372de75b,
+                    "Settlement Sites" : feature_group_1e875b794ec06c5af182d68709165307,
+                    "Site Density Heatmap" : feature_group_b3f177afde6600c0e4125cc6a43c4539,
+                },
+            };
+            let layer_control_9d76c96c8f92351d35179c3301f6f254 = L.control.layers(
+                layer_control_9d76c96c8f92351d35179c3301f6f254_layers.base_layers,
+                layer_control_9d76c96c8f92351d35179c3301f6f254_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_59c193bb8a94baca023beca762aed124);
+
+        
+    
+            var tile_layer_2c037c0e9be171504caef3afcb5a1267 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detect_retina": false, "max_native_zoom": 20, "max_zoom": 20, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+            var mini_map_119b1e9427205ef1c8f72e9a1b863c98 = new L.Control.MiniMap(
+                tile_layer_2c037c0e9be171504caef3afcb5a1267,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_59c193bb8a94baca023beca762aed124.addControl(mini_map_119b1e9427205ef1c8f72e9a1b863c98);
+        
+</script>
+</html>

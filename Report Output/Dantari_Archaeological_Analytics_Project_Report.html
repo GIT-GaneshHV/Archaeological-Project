@@ -1,0 +1,440 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dantari Archaeological Analytics Project Report</title>
+<style>
+@page { size: A4; margin: 0.85in 0.8in 0.85in 1.05in; }
+body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.35; color: #111; }
+p { text-align: justify; text-indent: 0.45in; margin: 0 0 8pt 0; }
+h1 { font-size: 16pt; text-align: center; text-transform: uppercase; margin: 10pt 0 14pt; page-break-after: avoid; }
+h2 { font-size: 14pt; margin: 12pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 10pt 0 5pt; page-break-after: avoid; }
+.center { text-align: center; text-indent: 0; }
+.left { text-align: left; text-indent: 0; }
+.cover { page-break-after: always; text-align: center; }
+.front-page { page-break-after: always; }
+.chapter { page-break-before: always; }
+.spacer-sm { height: 18pt; }
+.spacer-md { height: 42pt; }
+.spacer-lg { height: 80pt; }
+table { border-collapse: collapse; width: 100%; margin: 5pt auto 12pt; page-break-inside: avoid; }
+th, td { border: 1px solid #333; padding: 5pt; vertical-align: top; font-size: 10pt; }
+th { text-align: center; font-weight: bold; }
+.caption { text-align: center; text-indent: 0; font-size: 10pt; font-weight: bold; margin: 4pt 0 10pt; }
+.table-caption { text-align: center; text-indent: 0; font-size: 10pt; font-weight: bold; margin: 8pt 0 3pt; }
+.figure { text-align: center; page-break-inside: avoid; margin: 8pt 0; }
+.figure img { max-width: 100%; max-height: 6.8in; }
+ul { margin: 4pt 0 10pt 24pt; }
+li { margin-bottom: 4pt; text-align: justify; }
+pre { font-family: Consolas, monospace; font-size: 9pt; border: 1px solid #777; padding: 8pt; white-space: pre-wrap; }
+.noindent { text-indent: 0; }
+.small { font-size: 10pt; }
+.toc p { text-align: left; text-indent: 0; margin: 3pt 0; }
+.refs p { text-indent: 0; margin-bottom: 5pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h2 class="center">RV COLLEGE OF ENGINEERING®, BENGALURU-59</h2>
+  <div class="center">(Autonomous Institution Affiliated to VTU, Belagavi)</div>
+  <div class="spacer-sm"></div>
+  <h2 class="center">DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</h2>
+  <h2 class="center">(DATA SCIENCE)</h2>
+  <div class="spacer-md"></div>
+  <h1>Data Analytics and Visualization for Archaeological Heritage</h1>
+  <h1>Dantari Hill, Vidarbha, and Megalith Preservation Prediction</h1>
+  <div class="spacer-md"></div>
+  <h2 class="center">DATA ANALYTICS &amp; VISUALIZATION LABORATORY [CD363IA]</h2>
+  <h2 class="center">VI SEMESTER</h2>
+  <h2 class="center">OPEN-ENDED PROJECT REPORT</h2>
+  <div class="spacer-md"></div>
+  <div class="center">Submitted by</div>
+  <p class="center"><b>&lt;STUDENT NAME 1&gt; (&lt;USN 1&gt;)</b><br><b>&lt;STUDENT NAME 2&gt; (&lt;USN 2&gt;)</b></p>
+  <div class="spacer-sm"></div>
+  <div class="center">Under the guidance of</div>
+  <p class="center"><b>&lt;FACULTY NAME - THEORY&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;FACULTY NAME - LAB&gt;</b><br>
+  &lt;DESIGNATION&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;DESIGNATION&gt;</p>
+  <div class="spacer-md"></div>
+  <p class="center"><b>Bachelor of Engineering<br>in<br>Computer Science and Engineering</b></p>
+  <p class="center"><b>2025-2026</b></p>
+</section>
+
+<section class="front-page">
+<h1>Certificate</h1>
+<p>Certified that the Data Analytics &amp; Visualization Open-Ended Project Work titled <b>“Data Analytics and Visualization for Archaeological Heritage: Dantari Hill, Vidarbha, and Megalith Preservation Prediction”</b> is carried out by &lt;STUDENT NAME 1&gt; (&lt;USN 1&gt;) and &lt;STUDENT NAME 2&gt; (&lt;USN 2&gt;), bonafide students of RV College of Engineering, Bengaluru, in partial fulfillment of the Internal Assessment requirements of DATA ANALYTICS &amp; VISUALIZATION LABORATORY [CD363IA] during the academic year 2025-2026.</p>
+<div class="spacer-lg"></div>
+<table>
+<tr><td class="center"><b>&lt;FACULTY NAME&gt;</b><br>Faculty In-charge, Department of CSE<br>RVCE, Bengaluru-59</td>
+<td class="center"><b>HEAD OF DEPARTMENT</b><br>Department of CSE<br>RVCE, Bengaluru-59</td></tr>
+</table>
+<div class="spacer-md"></div>
+<h2 class="center">External Viva</h2>
+<table><tr><th>Name of Examiner</th><th>Signature with Date</th></tr><tr><td>1.</td><td></td></tr><tr><td>2.</td><td></td></tr></table>
+</section>
+
+<section class="front-page">
+<h1>Declaration</h1>
+<p>We, &lt;STUDENT NAME 1&gt; (&lt;USN 1&gt;) and &lt;STUDENT NAME 2&gt; (&lt;USN 2&gt;), students of Sixth Semester B.E., Department of Computer Science and Engineering (Data Science), RV College of Engineering, Bengaluru, hereby declare that the project titled <b>“Data Analytics and Visualization for Archaeological Heritage: Dantari Hill, Vidarbha, and Megalith Preservation Prediction”</b> has been carried out by us and submitted in partial fulfillment of the Internal Assessment requirements of DATA ANALYTICS &amp; VISUALIZATION LABORATORY [CD363IA] during the academic year 2025-2026. The matter embodied in this report has not been submitted to any other university or institution for the award of any degree or diploma.</p>
+<div class="spacer-md"></div>
+<p class="left">Place: Bengaluru<br>Date: ______________</p>
+<table><tr><th>Name and USN</th><th>Signature</th></tr><tr><td>&lt;STUDENT NAME 1&gt; (&lt;USN 1&gt;)</td><td></td></tr><tr><td>&lt;STUDENT NAME 2&gt; (&lt;USN 2&gt;)</td><td></td></tr></table>
+</section>
+
+<section class="front-page">
+<h1>Acknowledgement</h1>
+<p>We express our sincere gratitude to &lt;FACULTY NAME - LAB&gt;, &lt;DESIGNATION&gt;, Department of Computer Science and Engineering, RV College of Engineering, for sustained guidance, technical suggestions, and invaluable advice throughout the project and preparation of this report.</p>
+<p>We also thank &lt;FACULTY NAME - THEORY&gt;, &lt;DESIGNATION&gt;, Department of Computer Science and Engineering, for constructive comments on the analytical design, visualization choices, and interpretation of results.</p>
+<p>We are grateful to the Dean of the CSE Cluster, the Head of the Department, the Principal, all teaching and technical staff of RVCE, and the archaeological survey teams whose careful documentation made this data-driven study possible. Finally, we thank our families and friends for their encouragement and support.</p>
+</section>
+
+<section class="front-page">
+<h1>Abstract</h1>
+<p>Archaeological landscapes contain spatial, typological, environmental, and preservation information that is difficult to interpret using conventional tabulation alone. This project develops an integrated data analytics and visualization study of the Dantari Hill megalithic complex and the wider Vidarbha archaeological region, and extends the analysis with machine-learning models for predicting megalith preservation condition. Existing digital-archaeology work demonstrates the value of GIS and predictive modelling, but site-scale descriptive evidence, regional comparison, and conservation-oriented prediction are often treated separately. The project therefore aims to clean and integrate heterogeneous archaeological records, quantify spatial and morphological patterns, visualize cultural features, and identify measurable factors associated with monument disturbance.</p>
+<p>Three Jupyter notebooks form the implementation base. The Dantari Hill notebook analyzes 907 catalogued features, including 482 funerary monuments, 303 microliths, 119 rock-art panels, and three habitation sites within a 4.81 km² study area. The Vidarbha notebook examines six thematic datasets covering megaliths, coins, spot finds, religious features, settlements, and other archaeological records. The preservation notebook engineers 19 physical, spatial, density, and typological predictors; applies median imputation, standardization, one-hot encoding, stratified train-test splitting, SMOTE, Gradient Boosting, Random Forest, five-fold cross-validation, confusion matrices, feature importance, SHAP interpretation, and spatial risk mapping. Python, pandas, GeoPandas, SciPy, scikit-learn, imbalanced-learn, Matplotlib, Seaborn, Plotly, and Folium are used.</p>
+<p>Dantari Hill exhibits strong spatial concentration: 479 of 482 funerary records fall within the hill boundary, DBSCAN identifies five clusters with only six noise points, and field cluster D contains 87.1% of monuments. Monument size is independent of altitude (Spearman r = -0.007, p = 0.873), whereas deposit depth decreases with altitude (r = -0.224, p &lt; 0.001). Monument type differs significantly in altitude (H = 8.492, p = 0.014), size (H = 23.452, p &lt; 0.001), and deposit depth (H = 21.808, p &lt; 0.001). In Vidarbha, Stone Circles dominate the megalith inventory (91 of 133 records), and settlement area differs significantly by mound presence (H = 23.71, p &lt; 0.001), although incomplete identifier linkage constrains regional mapping. For preservation prediction, Random Forest performs best on the binary task with cross-validated accuracy 0.705 ± 0.019 and macro-F1 0.603 ± 0.034; the three-class Gradient Boosting model reaches 0.544 ± 0.025 accuracy and 0.485 ± 0.020 macro-F1.</p>
+</section>
+
+<section class="front-page">
+<h1>Acronyms</h1>
+<table>
+<tr><th>Acronym</th><th>Expansion</th></tr>
+<tr><td>CRS</td><td>Coordinate Reference System</td></tr>
+<tr><td>CSV</td><td>Comma-Separated Values</td></tr>
+<tr><td>DBSCAN</td><td>Density-Based Spatial Clustering of Applications with Noise</td></tr>
+<tr><td>DEM</td><td>Digital Elevation Model</td></tr>
+<tr><td>EDA</td><td>Exploratory Data Analysis</td></tr>
+<tr><td>F1</td><td>Harmonic mean of precision and recall</td></tr>
+<tr><td>GIS</td><td>Geographic Information System</td></tr>
+<tr><td>KDE</td><td>Kernel Density Estimation</td></tr>
+<tr><td>KML</td><td>Keyhole Markup Language</td></tr>
+<tr><td>ML</td><td>Machine Learning</td></tr>
+<tr><td>PCA</td><td>Principal Component Analysis</td></tr>
+<tr><td>SHAP</td><td>SHapley Additive exPlanations</td></tr>
+<tr><td>SMOTE</td><td>Synthetic Minority Over-sampling Technique</td></tr>
+<tr><td>UTM</td><td>Universal Transverse Mercator</td></tr>
+</table>
+</section>
+
+<section class="front-page toc">
+<h1>Table of Contents</h1>
+<p>Abstract</p><p>Acronyms</p><p>List of Tables</p><p>List of Figures</p>
+<p><b>Chapter 1 Introduction</b></p><p>1.1 State-of-the-Art Developments</p><p>1.2 Motivation</p><p>1.3 Problem Statement</p><p>1.4 Objectives</p><p>1.5 Scope</p><p>1.6 Methodology</p>
+<p><b>Chapter 2 Overview of Data Science Components</b></p><p>2.1 Introduction</p><p>2.2 Technical and Mathematical Details</p><p>2.3 Summary</p>
+<p><b>Chapter 3 Software Requirements Specification</b></p>
+<p><b>Chapter 4 Design of the Project</b></p>
+<p><b>Chapter 5 Implementation</b></p>
+<p><b>Chapter 6 Experimental Results and Analysis</b></p>
+<p><b>Chapter 7 Conclusion and Future Enhancement</b></p>
+<p>References</p><p>Appendix 1: Notebooks, Outputs, and Screenshots</p><p>Appendix 2: Publication Details</p>
+</section>
+
+<section class="front-page toc">
+<h1>List of Tables</h1>
+<p>Table 1.1 Project objectives and expected outputs</p>
+<p>Table 2.1 Analytical methods and roles</p>
+<p>Table 3.1 Software requirements</p>
+<p>Table 3.2 Hardware requirements</p>
+<p>Table 4.1 Functional modules</p>
+<p>Table 6.1 Dantari Hill dataset overview</p>
+<p>Table 6.2 Dantari statistical results</p>
+<p>Table 6.3 Vidarbha dataset overview</p>
+<p>Table 6.4 Preservation model performance</p>
+<p>Table 6.5 Top disturbance-prediction features</p>
+<h1>List of Figures</h1>
+<p>Figure 4.1 System architecture</p>
+<p>Figure 6.1 Dantari univariate distributions</p>
+<p>Figure 6.2 Preservation condition distribution</p>
+<p>Figure 6.3 Dantari spatial inventory map</p>
+<p>Figure 6.4 KDE of funerary monuments</p>
+<p>Figure 6.5 DBSCAN clusters</p>
+<p>Figure 6.6 PCA of funerary attributes</p>
+<p>Figure 6.7 Vidarbha category counts</p>
+<p>Figure 6.8 Vidarbha megalith typology</p>
+<p>Figure 6.9 Binary class distribution</p>
+<p>Figure 6.10 Binary confusion matrix</p>
+<p>Figure 6.11 Three-class confusion matrix</p>
+<p>Figure 6.12 Model comparison</p>
+<p>Figure 6.13 Feature importance</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 1<br>Introduction</h1>
+<h2>1.1 State-of-the-Art Developments</h2>
+<p>Archaeological survey produces heterogeneous evidence: point coordinates, monument morphology, cultural typology, field notes, photographs, environmental context, and preservation assessments. Data analytics provides a reproducible way to combine these evidence types, identify patterns that are not visible in isolated records, and communicate results through statistical graphics and interactive maps. GIS-based archaeology has progressed from descriptive site mapping to spatial statistics, density analysis, visibility modelling, predictive survey, and conservation decision support.</p>
+<p>Contemporary heritage analytics increasingly uses open-source scientific Python. GeoPandas and Shapely support coordinate transformations and geometric predicates; SciPy and statsmodels support inference; scikit-learn supports clustering, dimensionality reduction, preprocessing, and predictive modelling; and Folium and Plotly support interactive dissemination. Machine learning is useful when the purpose is risk screening rather than deterministic archaeological interpretation. Models must nevertheless be evaluated on unseen data and interpreted in light of class imbalance, sampling design, coordinate uncertainty, and field-recording practices.</p>
+<h2>1.2 Motivation</h2>
+<p>Dantari Hill is a dense archaeological landscape containing funerary monuments, microlithic artefacts, rock art, shelters, and habitation evidence. An integrated quantitative study can compare monument form with altitude and deposit depth, independently test field clusters, and measure the spatial separation between habitation and funerary areas. The Vidarbha dataset supplies regional context, while the preservation model translates descriptive evidence into a conservation-oriented risk estimate.</p>
+<h2>1.3 Problem Statement</h2>
+<p>The project addresses the absence of a unified workflow that can clean archaeological records, validate spatial structure, compare site-scale and regional patterns, and estimate preservation condition. The problem is to transform heterogeneous survey data into statistically defensible findings and interpretable visual outputs without overstating conclusions where identifiers, coordinates, or class balance are incomplete.</p>
+<h2>1.4 Objectives</h2>
+<p class="table-caption">Table 1.1 Project objectives and expected outputs</p>
+<table><tr><th>Objective</th><th>Expected output</th></tr>
+<tr><td>Clean and standardize records</td><td>Consistent types, conditions, dimensions, identifiers, and coordinates</td></tr>
+<tr><td>Characterize Dantari Hill</td><td>Statistics, tests, maps, KDE, DBSCAN, PCA, and interactive views</td></tr>
+<tr><td>Examine Vidarbha</td><td>Category profiles, settlement morphology, typology, and regional context</td></tr>
+<tr><td>Predict preservation</td><td>Binary and three-class models with cross-validation and interpretation</td></tr>
+<tr><td>Support conservation</td><td>Risk map, feature ranking, limitations, and data recommendations</td></tr></table>
+<h2>1.5 Scope</h2>
+<p>The scope covers the three supplied notebooks and their stored outputs: cleaning, EDA, non-parametric testing, geospatial processing, clustering, proximity analysis, PCA, classification, class balancing, model comparison, feature importance, SHAP, and report-ready visualization. It does not claim chronological attribution, excavation-based causality, or operational conservation deployment.</p>
+<h2>1.6 Methodology</h2>
+<ul>
+<li>Inspect schemas, missing values, outliers, coding inconsistencies, and coordinate validity.</li>
+<li>Standardize monument types, preservation labels, dimensions, and regional SiteCode fields.</li>
+<li>Construct GeoDataFrames in EPSG:4326 and project to UTM for area and distance.</li>
+<li>Apply descriptive statistics, Spearman correlation, Kruskal-Wallis, Tukey HSD, KDE, DBSCAN, and PCA.</li>
+<li>Engineer physical, proximity, density, and typological preservation predictors.</li>
+<li>Train binary and three-class models using preprocessing pipelines, SMOTE, and five-fold cross-validation.</li>
+<li>Interpret outputs with confusion matrices, feature importance, SHAP, and a disturbance-risk map.</li>
+</ul>
+</section>
+
+<section class="chapter">
+<h1>Chapter 2<br>Overview of Data Science Components</h1>
+<h2>2.1 Introduction</h2>
+<p>The project treats archaeological analysis as a sequence of data-quality, statistical, spatial, and predictive tasks. Descriptive summaries establish the evidence composition; inferential tests assess whether observed differences are unlikely under a null hypothesis; spatial methods evaluate concentration and separation; and machine-learning methods estimate preservation labels from measured attributes.</p>
+<h2>2.2 Relevant Technical and Mathematical Details</h2>
+<p class="table-caption">Table 2.1 Analytical methods and roles</p>
+<table><tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>Spearman rank correlation</td><td>Measure monotonic association without normality</td></tr>
+<tr><td>Kruskal-Wallis H test</td><td>Compare numeric distributions across groups</td></tr>
+<tr><td>Tukey HSD</td><td>Exploratory pairwise comparisons after an omnibus difference</td></tr>
+<tr><td>KDE</td><td>Visualize continuous point intensity</td></tr>
+<tr><td>DBSCAN</td><td>Identify dense groups and noise without fixing cluster count</td></tr>
+<tr><td>PCA</td><td>Reduce correlated measurements to orthogonal components</td></tr>
+<tr><td>SMOTE</td><td>Generate synthetic minority training examples</td></tr>
+<tr><td>Gradient Boosting / Random Forest</td><td>Nonlinear ensemble classification</td></tr>
+<tr><td>SHAP</td><td>Explain global and per-record predictions</td></tr></table>
+<p>For observations converted to ranks, Spearman correlation is the Pearson correlation between their ranks. In the no-tie form, ρ = 1 − 6Σdᵢ²/[n(n²−1)]. DBSCAN defines a core point when at least MinPts observations occur within radius ε; connected core points form a cluster, while unreachable points are marked as noise. PCA standardizes variables and forms components PC<sub>k</sub> = a<sub>1</sub>x<sub>1</sub> + … + a<sub>p</sub>x<sub>p</sub>. Classification uses precision = TP/(TP+FP), recall = TP/(TP+FN), and F1 = 2PR/(P+R). Macro-F1 averages classes equally and is especially important for imbalanced preservation labels.</p>
+<h2>2.3 Summary</h2>
+<p>The methods are complementary: tests describe association and group differences; spatial methods identify geographic structure; PCA summarizes morphology; and supervised learning provides probabilistic screening. Their validity depends on coordinate quality, representative labels, leakage control, and evaluation on unseen data.</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 3<br>Software Requirements Specification</h1>
+<h2>3.1 Software Requirements</h2>
+<p class="table-caption">Table 3.1 Software requirements</p>
+<table><tr><th>Software / Library</th><th>Role</th></tr>
+<tr><td>Python 3 and Jupyter</td><td>Interactive, reproducible implementation</td></tr>
+<tr><td>pandas / NumPy</td><td>Tabular and numerical processing</td></tr>
+<tr><td>GeoPandas / Shapely</td><td>Spatial data, projection, geometry, distance</td></tr>
+<tr><td>Matplotlib / Seaborn</td><td>Static statistical visualization</td></tr>
+<tr><td>SciPy / statsmodels</td><td>Correlation and group-comparison tests</td></tr>
+<tr><td>scikit-learn</td><td>DBSCAN, PCA, preprocessing, models, metrics, CV</td></tr>
+<tr><td>imbalanced-learn</td><td>SMOTE pipelines</td></tr>
+<tr><td>Folium / Plotly</td><td>Interactive 2D maps and 3D views</td></tr>
+<tr><td>SHAP</td><td>Model interpretation</td></tr></table>
+<h2>3.2 Hardware Requirements</h2>
+<p class="table-caption">Table 3.2 Hardware requirements</p>
+<table><tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr>
+<tr><td>Processor</td><td>64-bit dual-core</td><td>Modern quad-core or better</td></tr>
+<tr><td>Memory</td><td>8 GB</td><td>16 GB</td></tr>
+<tr><td>Storage</td><td>2 GB free</td><td>5 GB free</td></tr>
+<tr><td>Display</td><td>1366×768</td><td>Full HD</td></tr>
+<tr><td>Network</td><td>Optional</td><td>For basemap tiles and geocoding</td></tr></table>
+<h2>3.3 Data Requirements</h2>
+<p>Dantari requires funerary, microlith, rock-art, habitation, hill-boundary, and shelter files. Vidarbha uses a coordinate master and thematic files for megaliths, coins, spot finds, religious features, settlements, and other records. Prediction requires preservation labels and preferably habitation and boundary data for proximity features.</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 4<br>Design of the Project</h1>
+<h2>4.1 System Architecture</h2>
+<p>Raw CSV and KML files are ingested into pandas and GeoPandas, standardized, validated, and transformed into analytical tables. Statistical and spatial branches produce findings and graphics. A supervised-learning branch derives targets and features, applies preprocessing and SMOTE, trains ensemble models, evaluates generalization, and exports a risk map.</p>
+<pre>Raw CSV/KML
+    |
+Schema inspection -> cleaning -> coordinate validation
+    |                                  |
+EDA and statistics                GeoDataFrames / UTM
+    |                                  |
+    +-------- spatial analysis (KDE, DBSCAN, distance)
+    +-------- PCA and interactive visualization
+    +-------- feature engineering -> preprocessing + SMOTE
+                                    -> Gradient Boosting / Random Forest
+                                    -> CV / SHAP / risk map</pre>
+<p class="caption">Figure 4.1 System architecture of the archaeological analytics workflow</p>
+<h2>4.2 Functional Modules</h2>
+<p class="table-caption">Table 4.1 Functional modules</p>
+<table><tr><th>Module</th><th>Functions</th></tr>
+<tr><td>Dantari Hill analysis</td><td>Cleaning, EDA, maps, KDE, DBSCAN, distance, tests, PCA, and 3D views</td></tr>
+<tr><td>Vidarbha regional analysis</td><td>Thematic summaries, joins, settlement PCA, typology, and mapping</td></tr>
+<tr><td>Preservation prediction</td><td>Target and feature engineering, SMOTE, ensemble models, SHAP, risk map</td></tr></table>
+<h3>4.2.1 Dantari Hill Module</h3>
+<p>The module converts the hill KML line into a polygon, projects to UTM Zone 44N, checks containment, computes metre-scale distances, compares monument types and conditions, estimates density, validates clusters, and summarizes morphology through PCA.</p>
+<h3>4.2.2 Vidarbha Regional Module</h3>
+<p>The module profiles multiple archaeological categories, cleans identifiers, attempts coordinate linkage, examines settlement morphology, tests mound-related differences, and maps records where coordinates are available.</p>
+<h3>4.2.3 Preservation Prediction Module</h3>
+<p>The module derives 19 physical, spatial, density, transformed, and typological predictors. It applies numeric imputation and scaling, categorical encoding, SMOTE, Gradient Boosting, Random Forest, cross-validation, feature importance, SHAP, and spatial probability visualization.</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 5<br>Implementation</h1>
+<h2>5.1 Programming Language and Platform</h2>
+<p>Python was selected because the notebooks already use a coherent scientific and geospatial ecosystem. Vectorized pandas operations reduce manual manipulation; GeoPandas preserves geometry and CRS metadata; scikit-learn pipelines keep preprocessing within evaluation; and visualization libraries support both print and interactive exploration. Jupyter Notebook provides iterative execution, narrative documentation, and stored outputs.</p>
+<h2>5.2 Data Cleaning</h2>
+<p>Dantari monument types were standardized to Cairn, Cairn with Cist, and Cairn with Menhir. Preservation labels were standardized to Intact, Disturbed, and Completely Disturbed. Dimensions were converted to numeric length, width, and area fields. Rock-art scene labels, cluster identifiers, figure numbers, orientation values, and spacing inconsistencies were cleaned. Three malformed or outlying funerary coordinates were excluded from spatial calculations but retained in non-spatial summaries.</p>
+<p>In Vidarbha, whitespace and capitalization were normalized in SiteCode fields and the typo SideCode was renamed. A major issue remains: the 60-record coordinate master does not share identifiers with many thematic records. The initial join yields zero coordinates for 133 megalith and 390 settlement records, 57 linked coin records, and one linked record each for spot finds and religious features. Later place-name geocoding creates 78 usable megalith coordinates but introduces ambiguity for duplicate names.</p>
+<h2>5.3 Statistical and Spatial Implementation</h2>
+<p>Rank-based Spearman and Kruskal-Wallis methods were used because several measurements are skewed and contain extreme values. KDE and DBSCAN were applied only after non-finite and geographic outliers were filtered. PCA was fitted after standardization so measurements with different units contributed comparably.</p>
+<h2>5.4 Machine-Learning Implementation</h2>
+<p>The binary target contains 358 Not Intact and 124 Intact records. The three-class target contains 272 Disturbed, 124 Intact, and 86 Completely Disturbed records. Data are split 80:20 with stratification. Numeric fields are median-imputed and standardized; type is imputed and one-hot encoded. SMOTE operates within training pipelines. Five-fold cross-validation is the primary estimate of generalization because training accuracy and F1 reach 1.000, indicating overfitting.</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 6<br>Experimental Results and Analysis</h1>
+<h2>6.1 Dantari Hill Dataset</h2>
+<p class="table-caption">Table 6.1 Dantari Hill dataset overview</p>
+<table><tr><th>Evidence</th><th>Count / extent</th><th>Key detail</th></tr>
+<tr><td>Funerary monuments</td><td>482</td><td>420 Cairns; 56 Cairns with Cist; 6 Cairns with Menhir</td></tr>
+<tr><td>Microliths</td><td>303</td><td>Four metric variables plus tool type and material</td></tr>
+<tr><td>Rock-art panels</td><td>119</td><td>Colour, scene, figure, shelter, and orientation</td></tr>
+<tr><td>Habitation sites</td><td>3</td><td>Used for proximity analysis</td></tr>
+<tr><td>Study area</td><td>4.8148 km²</td><td>479 of 482 funerary points inside boundary</td></tr>
+<tr><td>Total features</td><td>907</td><td>Combined archaeological inventory</td></tr></table>
+
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_41_1.png"><p class="caption">Figure 6.1 Univariate distributions of Dantari funerary monument attributes</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_45_1.png"><p class="caption">Figure 6.2 Overall and cluster-wise preservation pattern</p></div>
+<p>Preservation labels show 124 Intact monuments (25.7%), 272 Disturbed monuments (56.4%), and 86 Completely Disturbed monuments (17.8%). Cluster D contains 420 of 482 field records (87.1%) and dominates descriptive and predictive results. Cluster B has the lowest intact share among the larger clusters at 16.28%, while cluster C has 36.36% intact records.</p>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_51_1.png"><p class="caption">Figure 6.3 Spatial inventory of the Dantari Hill complex</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_52_1.png"><p class="caption">Figure 6.4 Kernel density of funerary monuments</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_54_1.png"><p class="caption">Figure 6.5 DBSCAN spatial clusters</p></div>
+<p>DBSCAN identifies five clusters after three invalid or outlying coordinates are removed. Only six of 479 valid records are labelled noise (1.3%). The largest algorithmic cluster contains 405 records and closely corresponds to the dominant field-recorded concentration, independently supporting the survey cluster interpretation.</p>
+
+<p class="table-caption">Table 6.2 Dantari statistical results</p>
+<table><tr><th>Question</th><th>Result</th><th>Interpretation</th></tr>
+<tr><td>Size vs altitude</td><td>ρ=-0.007, p=0.873</td><td>No monotonic relationship</td></tr>
+<tr><td>Deposit vs altitude</td><td>ρ=-0.224, p&lt;0.001</td><td>Lower monuments tend to have deeper deposits</td></tr>
+<tr><td>Altitude by type</td><td>H=8.492, p=0.014</td><td>Omnibus difference; no Tukey pair survives</td></tr>
+<tr><td>Size by type</td><td>H=23.452, p&lt;0.001</td><td>Strong typological difference</td></tr>
+<tr><td>Deposit by type</td><td>H=21.808, p&lt;0.001</td><td>Cairn-with-Cist exceeds Cairn in Tukey HSD</td></tr>
+<tr><td>Habitation distance vs altitude</td><td>ρ=-0.050, p=0.274</td><td>No relationship</td></tr>
+<tr><td>Habitation distance vs size</td><td>ρ=-0.001, p=0.978</td><td>No relationship</td></tr></table>
+<p>The median funerary-to-habitation distance is 522.8 m, ranging from 160.0 to 1,929.2 m. Since distance is unrelated to altitude and size, separation from habitation appears broadly consistent rather than restricted to larger monuments. This is a spatial interpretation, not proof of intentional social zoning; contemporaneity requires independent archaeological validation.</p>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/dantari_cell_65_1.png"><p class="caption">Figure 6.6 PCA of Dantari funerary attributes</p></div>
+<p>The first two funerary components explain 72.59% of variance. PC1 explains 38.52% and is driven positively by deposit depth (0.729) and negatively by altitude (-0.597). PC2 explains 34.07% and is driven mainly by size area (0.837) and altitude (0.544). Microlith PCA explains 58.48% on PC1 and 19.42% on PC2.</p>
+
+<h2>6.2 Vidarbha Regional Results</h2>
+<p class="table-caption">Table 6.3 Vidarbha dataset overview</p>
+<table><tr><th>Theme</th><th>Records</th><th>Dominant observation</th></tr>
+<tr><td>Coordinate master</td><td>60</td><td>19.917°-21.555° N, 76.183°-80.211° E</td></tr>
+<tr><td>Megaliths</td><td>133</td><td>91 Stone Circles; 19 unknown; 7 burial; 6 menhir</td></tr>
+<tr><td>Coins</td><td>119</td><td>Copper 28, silver 23, gold 13, unknown 18</td></tr>
+<tr><td>Spot finds</td><td>230</td><td>Single sculpture 93; stone inscription 46; copperplate 39</td></tr>
+<tr><td>Religious features</td><td>308</td><td>Temple and Brahmanical labels dominate</td></tr>
+<tr><td>Settlements</td><td>390</td><td>Median area 2 ha; median mound elevation 2 m</td></tr></table>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/vidarbha_cell_14_1.png"><p class="caption">Figure 6.7 Vidarbha archaeological category counts</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/vidarbha_cell_22_1.png"><p class="caption">Figure 6.8 Vidarbha megalith typology</p></div>
+<p>Stone Circles account for 91 of 133 megalith records (68.4%). Settlement area has 147 valid values with mean 4.94 ha and median 2.00 ha; the 300 ha maximum shows severe right skew. Mound elevation has 132 valid values with mean 2.85 m and median 2.00 m. Site area differs significantly by mound presence (H = 23.71, p &lt; 0.001).</p>
+<p>Only six settlement records have complete values for the four-variable PCA. PC1 explains 73.6% and loads on area and mound extents; PC2 explains 25.8% and is dominated by mound elevation. With n=6, the result is illustrative only. Identifier mismatch is the principal regional limitation, and place-name geocoding can assign incorrect locations for repeated names.</p>
+
+<h2>6.3 Preservation Model Results</h2>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/model_cell_5_1.png"><p class="caption">Figure 6.9 Binary and three-class preservation targets</p></div>
+<p class="table-caption">Table 6.4 Preservation model performance</p>
+<table><tr><th>Task / model</th><th>Evaluation</th><th>Accuracy</th><th>Macro-F1</th><th>Weighted-F1</th></tr>
+<tr><td>Binary Gradient Boosting</td><td>Hold-out</td><td>0.670</td><td>0.530</td><td>0.654</td></tr>
+<tr><td>Binary Gradient Boosting</td><td>5-fold CV</td><td>0.685±0.023</td><td>0.579±0.022</td><td>0.681±0.021</td></tr>
+<tr><td>Binary Random Forest</td><td>5-fold CV</td><td>0.705±0.019</td><td>0.603±0.034</td><td>Not stored</td></tr>
+<tr><td>Three-class Gradient Boosting</td><td>Hold-out</td><td>0.577</td><td>0.540</td><td>0.582</td></tr>
+<tr><td>Three-class Gradient Boosting</td><td>5-fold CV</td><td>0.544±0.025</td><td>0.485±0.020</td><td>0.540±0.020</td></tr></table>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/model_cell_20_1.png"><p class="caption">Figure 6.10 Binary confusion matrix</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/model_cell_25_1.png"><p class="caption">Figure 6.11 Three-class confusion matrix</p></div>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/model_cell_27_1.png"><p class="caption">Figure 6.12 Five-fold model comparison</p></div>
+<p>Random Forest is the strongest tested binary classifier, improving cross-validated accuracy from 0.685 to 0.705 and macro-F1 from 0.579 to 0.603. The hold-out binary classifier recognizes Not Intact monuments much better than Intact monuments: recall is 0.82 versus 0.24. The three-class model is more balanced across labels but less accurate overall.</p>
+<p class="table-caption">Table 6.5 Top disturbance-prediction features</p>
+<table><tr><th>Rank</th><th>Feature</th><th>Importance</th></tr>
+<tr><td>1</td><td>Burial identifier</td><td>0.1165</td></tr><tr><td>2</td><td>Deposit per unit area</td><td>0.1045</td></tr>
+<tr><td>3</td><td>Length-width ratio</td><td>0.0797</td></tr><tr><td>4</td><td>Deposit depth</td><td>0.0786</td></tr>
+<tr><td>5</td><td>Neighbours within 80 m</td><td>0.0707</td></tr><tr><td>6</td><td>Neighbours within 200 m</td><td>0.0686</td></tr>
+<tr><td>7</td><td>Distance to habitation</td><td>0.0627</td></tr><tr><td>8</td><td>Log distance to hill edge</td><td>0.0585</td></tr>
+<tr><td>9</td><td>Monument length</td><td>0.0566</td></tr><tr><td>10</td><td>Distance to hill edge</td><td>0.0492</td></tr></table>
+<div class="figure"><img src="file:///C:/tmp/dantari_report_assets/model_cell_29_1.png"><p class="caption">Figure 6.13 Gradient Boosting feature importance</p></div>
+<p>The burial identifier should not be interpreted causally: it may encode survey order or spatial grouping and allow the model to learn collection structure. A deployment model should remove or validate this field and use grouped or spatial cross-validation. The model is suitable for field-review prioritization, not automatic conservation decisions.</p>
+</section>
+
+<section class="chapter">
+<h1>Chapter 7<br>Conclusion and Future Enhancement</h1>
+<h2>7.1 Conclusion</h2>
+<p>The project demonstrates an end-to-end archaeological analytics workflow using the three supplied notebooks. Dantari Hill is a dense 4.81 km² megalithic landscape with five recoverable spatial clusters. Monument size is independent of altitude, deposit depth decreases with altitude, and monument types differ in size, elevation, and deposit depth. Vidarbha confirms the predominance of Stone Circles and identifies settlement-morphology differences, while exposing identifier and geocoding problems that must be corrected before reliable regional spatial inference.</p>
+<p>The preservation study shows that physical and spatial variables contain predictive information, but not enough for confident automated classification. Random Forest provides the best binary result at 70.5% cross-validated accuracy and 60.3% macro-F1. The combined contribution is a reproducible framework uniting cleaning, statistics, GIS, visualization, PCA, machine learning, and interpretable conservation outputs.</p>
+<h2>7.2 Limitations</h2>
+<ul>
+<li>Three Dantari funerary coordinates are malformed or outlying.</li>
+<li>Microlith and rock-art records lack point-level coordinates.</li>
+<li>Only three habitation sites are available.</li>
+<li>Rare monument types reduce pairwise statistical power.</li>
+<li>Vidarbha identifiers do not align with the coordinate master.</li>
+<li>Place-name geocoding is ambiguous.</li>
+<li>Settlement PCA uses only six complete records.</li>
+<li>Preservation labels are imbalanced and training scores show overfitting.</li>
+<li>Burial ID may introduce survey-structure leakage.</li>
+<li>No independent site was available for external validation.</li>
+</ul>
+<h2>7.3 Future Enhancements</h2>
+<ul>
+<li>Create a canonical Vidarbha site gazetteer with verified identifiers and coordinates.</li>
+<li>Add DEM slope, aspect, ruggedness, drainage, roads, land use, and modern disturbance.</li>
+<li>Capture point coordinates for microliths, rock art, excavation units, and monitoring visits.</li>
+<li>Use spatial block or leave-one-cluster-out cross-validation.</li>
+<li>Remove identifier-like features and compare calibrated, weighted, and boosting models.</li>
+<li>Record repeated condition observations to model deterioration through time.</li>
+<li>Build a dashboard linking maps, photographs, explanations, and verification status.</li>
+</ul>
+<h2>7.4 Summary</h2>
+<p>The project succeeds as an analytical and visualization study and provides a defensible prototype for preservation risk screening. Its most important next step is higher-quality linked spatial data and independent validation, not merely a more complex algorithm.</p>
+</section>
+
+<section class="chapter refs">
+<h1>References</h1>
+<p>[1] D. J. Wheatley and M. Gillings, <i>Spatial Technology and Archaeology: The Archaeological Applications of GIS</i>, Taylor &amp; Francis, London, 2002.</p>
+<p>[2] K. L. Kvamme, “A predictive site location model on the High Plains: An example with an independent test,” <i>Plains Anthropologist</i>, vol. 33, no. 120, pp. 19-40, 1988.</p>
+<p>[3] P. M. Verhagen and T. G. Whitley, “Integrating archaeological theory and predictive modeling: A live report from the scene,” <i>Journal of Archaeological Method and Theory</i>, vol. 19, pp. 49-100, 2012.</p>
+<p>[4] M. L. Aldenderfer and H. D. G. Maschner, <i>Anthropology, Space, and Geographic Information Systems</i>, Oxford University Press, 1996.</p>
+<p>[5] M. Ester, H.-P. Kriegel, J. Sander, and X. Xu, “A density-based algorithm for discovering clusters in large spatial databases with noise,” in <i>Proc. KDD</i>, 1996, pp. 226-231.</p>
+<p>[6] K. Pearson, “On lines and planes of closest fit to systems of points in space,” <i>Philosophical Magazine</i>, vol. 2, no. 11, pp. 559-572, 1901.</p>
+<p>[7] C. Spearman, “The proof and measurement of association between two things,” <i>American Journal of Psychology</i>, vol. 15, no. 1, pp. 72-101, 1904.</p>
+<p>[8] W. H. Kruskal and W. A. Wallis, “Use of ranks in one-criterion variance analysis,” <i>Journal of the American Statistical Association</i>, vol. 47, no. 260, pp. 583-621, 1952.</p>
+<p>[9] J. W. Tukey, “Comparing individual means in the analysis of variance,” <i>Biometrics</i>, vol. 5, no. 2, pp. 99-114, 1949.</p>
+<p>[10] L. Breiman, “Random forests,” <i>Machine Learning</i>, vol. 45, pp. 5-32, 2001.</p>
+<p>[11] J. H. Friedman, “Greedy function approximation: A gradient boosting machine,” <i>Annals of Statistics</i>, vol. 29, no. 5, pp. 1189-1232, 2001.</p>
+<p>[12] N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, “SMOTE: Synthetic minority over-sampling technique,” <i>Journal of Artificial Intelligence Research</i>, vol. 16, pp. 321-357, 2002.</p>
+<p>[13] S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in <i>Advances in Neural Information Processing Systems 30</i>, 2017, pp. 4765-4774.</p>
+<p>[14] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825-2830, 2011.</p>
+<p>[15] W. McKinney, “Data structures for statistical computing in Python,” in <i>Proc. Python in Science Conference</i>, 2010, pp. 56-61.</p>
+<p>[16] S. van der Walt, S. C. Colbert, and G. Varoquaux, “The NumPy array,” <i>Computing in Science &amp; Engineering</i>, vol. 13, no. 2, pp. 22-30, 2011.</p>
+<p>[17] P. Virtanen et al., “SciPy 1.0: Fundamental algorithms for scientific computing in Python,” <i>Nature Methods</i>, vol. 17, pp. 261-272, 2020.</p>
+<p>[18] J. D. Hunter, “Matplotlib: A 2D graphics environment,” <i>Computing in Science &amp; Engineering</i>, vol. 9, no. 3, pp. 90-95, 2007.</p>
+<p>[19] M. L. Waskom, “Seaborn: Statistical data visualization,” <i>Journal of Open Source Software</i>, vol. 6, no. 60, article 3021, 2021.</p>
+<p>[20] K. Jordahl et al., “GeoPandas: Python tools for geographic data,” Zenodo, 2020, doi: 10.5281/zenodo.3946761.</p>
+<p>[21] J. P. Snyder, <i>Map Projections: A Working Manual</i>, U.S. Geological Survey Professional Paper 1395, 1987.</p>
+<p>[22] T. Fawcett, “An introduction to ROC analysis,” <i>Pattern Recognition Letters</i>, vol. 27, no. 8, pp. 861-874, 2006.</p>
+<p>[23] D. M. W. Powers, “Evaluation: From precision, recall and F-measure to ROC,” <i>Journal of Machine Learning Technologies</i>, vol. 2, no. 1, pp. 37-63, 2011.</p>
+<p>[24] B. W. Silverman, <i>Density Estimation for Statistics and Data Analysis</i>, Chapman and Hall, 1986.</p>
+<p>[25] I. T. Jolliffe, <i>Principal Component Analysis</i>, 2nd ed., Springer, 2002.</p>
+</section>
+
+<section class="chapter">
+<h1>Appendix 1<br>Notebooks, Outputs, and Screenshots</h1>
+<h2>A1.1 Supplied Notebook Files</h2>
+<p class="noindent">1. <b>Dantari Hill.ipynb</b>: cleaning, EDA, statistics, spatial analysis, 3D visualization, PCA, and consolidated findings.<br>
+2. <b>Vidarbha_Analysis.ipynb</b>: regional thematic analysis, mapping, settlement PCA, tests, and geocoded 3D visualization.<br>
+3. <b>megalith_preservation_improved.ipynb</b>: feature engineering, binary and three-class models, model comparison, SHAP, risk map, and saved models.</p>
+<h2>A1.2 Principal Outputs</h2>
+<ul>
+<li>Dantari interactive map, 3D scatter, and terrain surface.</li>
+<li>Vidarbha interactive thematic map and 3D megalith scatter.</li>
+<li>Confusion matrices, comparison, feature importance, and SHAP plots.</li>
+<li>Disturbance-risk map and serialized model pipelines.</li>
+<li>Static figures in Chapter 6 extracted directly from notebook outputs.</li>
+</ul>
+<h2>A1.3 Reproducibility Notes</h2>
+<p>Full reruns require the original relative data folders, compatible geospatial drivers, internet access for some map tiles and geocoding, and the packages listed in Chapter 3. A Dantari cleaning cell checks failed Size_m values using S_No after the schema changed, raising a KeyError; this does not invalidate later stored results but should be corrected.</p>
+</section>
+
+<section class="chapter">
+<h1>Appendix 2<br>Publication Details</h1>
+<p>No publication details were supplied. Replace this statement with the title, venue, authors, acceptance status, DOI, and a copy of the publication or submission acknowledgement if the work is submitted or published.</p>
+</section>
+
+</body>
+</html>
+

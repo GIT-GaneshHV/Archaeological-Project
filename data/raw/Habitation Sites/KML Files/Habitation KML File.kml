@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>habitation surrounding.csv</name>
+	<Schema name="habitation surrounding" id="S_habitation_surrounding_ISDDS">
+		<SimpleField type="int" name="sr"><displayName>&lt;b&gt;sr&lt;/b&gt;</displayName>
+</SimpleField>
+		<SimpleField type="string" name="site"><displayName>&lt;b&gt;site&lt;/b&gt;</displayName>
+</SimpleField>
+		<SimpleField type="double" name="lat"><displayName>&lt;b&gt;lat&lt;/b&gt;</displayName>
+</SimpleField>
+		<SimpleField type="double" name="long"><displayName>&lt;b&gt;long&lt;/b&gt;</displayName>
+</SimpleField>
+		<SimpleField type="string" name="nature"><displayName>&lt;b&gt;nature&lt;/b&gt;</displayName>
+</SimpleField>
+	</Schema>
+	<Style id="hlightPointStyle">
+		<IconStyle>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle_highlight.png</href>
+			</Icon>
+		</IconStyle>
+		<BalloonStyle>
+			<text><![CDATA[<table border="0">
+  <tr><td><b>sr</b></td><td>$[habitation surrounding/sr]</td></tr>
+  <tr><td><b>site</b></td><td>$[habitation surrounding/site]</td></tr>
+  <tr><td><b>lat</b></td><td>$[habitation surrounding/lat]</td></tr>
+  <tr><td><b>long</b></td><td>$[habitation surrounding/long]</td></tr>
+  <tr><td><b>nature</b></td><td>$[habitation surrounding/nature]</td></tr>
+</table>
+]]></text>
+		</BalloonStyle>
+	</Style>
+	<Style id="normPointStyle">
+		<IconStyle>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+			</Icon>
+		</IconStyle>
+		<BalloonStyle>
+			<text><![CDATA[<table border="0">
+  <tr><td><b>sr</b></td><td>$[habitation surrounding/sr]</td></tr>
+  <tr><td><b>site</b></td><td>$[habitation surrounding/site]</td></tr>
+  <tr><td><b>lat</b></td><td>$[habitation surrounding/lat]</td></tr>
+  <tr><td><b>long</b></td><td>$[habitation surrounding/long]</td></tr>
+  <tr><td><b>nature</b></td><td>$[habitation surrounding/nature]</td></tr>
+</table>
+]]></text>
+		</BalloonStyle>
+	</Style>
+	<StyleMap id="pointStyleMap">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#normPointStyle</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#hlightPointStyle</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Folder id="layer 0">
+		<name>habitation surrounding</name>
+		<Placemark>
+			<name>Baheri</name>
+			<styleUrl>#pointStyleMap</styleUrl>
+			<Style id="inline">
+				<IconStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</IconStyle>
+				<LineStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</LineStyle>
+				<PolyStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</PolyStyle>
+			</Style>
+			<ExtendedData>
+				<SchemaData schemaUrl="#S_habitation_surrounding_ISDDS">
+					<SimpleData name="sr">1</SimpleData>
+					<SimpleData name="site">Baheri</SimpleData>
+					<SimpleData name="lat">25.0201</SimpleData>
+					<SimpleData name="long">82.9056</SimpleData>
+					<SimpleData name="nature">HBT</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<Point>
+				<coordinates>82.90560000000001,25.02013000000001,0</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark>
+			<name>Ban-Imilia</name>
+			<styleUrl>#pointStyleMap</styleUrl>
+			<Style id="inline">
+				<IconStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</IconStyle>
+				<LineStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</LineStyle>
+				<PolyStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</PolyStyle>
+			</Style>
+			<ExtendedData>
+				<SchemaData schemaUrl="#S_habitation_surrounding_ISDDS">
+					<SimpleData name="sr">2</SimpleData>
+					<SimpleData name="site">Ban-Imilia</SimpleData>
+					<SimpleData name="lat">25.0081</SimpleData>
+					<SimpleData name="long">82.9248</SimpleData>
+					<SimpleData name="nature">HBT</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<Point>
+				<coordinates>82.9248,25.00809000000002,0</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark>
+			<name>Bahera</name>
+			<styleUrl>#pointStyleMap</styleUrl>
+			<Style id="inline">
+				<IconStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</IconStyle>
+				<LineStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</LineStyle>
+				<PolyStyle>
+					<color>ffffffff</color>
+					<colorMode>normal</colorMode>
+				</PolyStyle>
+			</Style>
+			<ExtendedData>
+				<SchemaData schemaUrl="#S_habitation_surrounding_ISDDS">
+					<SimpleData name="sr">3</SimpleData>
+					<SimpleData name="site">Bahera</SimpleData>
+					<SimpleData name="lat">25.0109</SimpleData>
+					<SimpleData name="long">82.8944</SimpleData>
+					<SimpleData name="nature">HBT</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<Point>
+				<coordinates>82.89441999999995,25.01092,0</coordinates>
+			</Point>
+		</Placemark>
+	</Folder>
+</Document>
+</kml>
